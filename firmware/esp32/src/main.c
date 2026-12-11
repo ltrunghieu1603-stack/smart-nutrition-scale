@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
 #include "driver/gpio.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 #include "cam_camera.h"
 #include "cam_config.h"
@@ -26,93 +26,96 @@
 
 static const char *TAG = "SMARTSCALE_CAM";
 
-static inline uint32_t main_millis_now(void) {
-    return (uint32_t)(esp_timer_get_time() / 1000ULL);
-}
-
-// Tác vụ chạy nền: định kỳ nhận diện TinyML -> gửi tên món qua ESP-NOW -> đẩy ảnh lên CoreIOT
+// Tác vụ chạy nền: CHỈ chạy TinyML + ESP-NOW khi MẤT Wi-Fi (chế độ offline).
+// Khi đã kết nối Wi-Fi STA -> tắt hoàn toàn TinyML trên CAM để Gateway nhận diện bằng Gemini API.
 static void tinyml_coreiot_worker_task(void *pvParameters) {
-    (void)pvParameters;
-    const size_t work_cap = 128 * 1024;
-    uint8_t *work_buf = (uint8_t *)heap_caps_malloc(work_cap, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-    if (work_buf == NULL) {
-        work_buf = (uint8_t *)malloc(64 * 1024);
+  (void)pvParameters;
+  const size_t work_cap = 128 * 1024;
+  uint8_t *work_buf = (uint8_t *)heap_caps_malloc(
+      work_cap, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+  if (work_buf == NULL) {
+    work_buf = (uint8_t *)malloc(64 * 1024);
+  }
+
+  bool was_wifi_sta = false;
+
+  // Đợi hệ thống & Wi-Fi ổn định sau khởi động
+  vTaskDelay(pdMS_TO_TICKS(2500));
+
+  while (1) {
+    if (cam_wifi_is_sta_connected()) {
+      if (!was_wifi_sta) {
+        was_wifi_sta = true;
+        cam_tinyml_reset();
+        ESP_LOGI(TAG, "Wi-Fi STA connected -> TinyML DISABLED on CAM (Gemini API mode via Gateway)");
+      }
+      vTaskDelay(pdMS_TO_TICKS(1000));
+      continue;
     }
 
-    uint32_t last_upload_ms = 0;
+    if (was_wifi_sta) {
+      was_wifi_sta = false;
+      ESP_LOGW(TAG, "Wi-Fi disconnected -> TinyML ENABLED on CAM (Offline ESP-NOW mode)");
+    }
 
-    // Đợi hệ thống & Wi-Fi ổn định sau khởi động
-    vTaskDelay(pdMS_TO_TICKS(2500));
+    if (cam_camera_is_ready() && work_buf != NULL) {
+      size_t jpeg_len = 0;
+      bool ok = cam_camera_get_jpeg_copy(work_buf, work_cap, &jpeg_len, true,
+                                         true, NULL);
+      if (ok && jpeg_len > 0) {
+        FoodTinyMlResult ml_res = {0};
+        bool ml_ok = cam_tinyml_classify_jpeg(work_buf, jpeg_len, &ml_res);
 
-    while (1) {
-        if (cam_camera_is_ready() && work_buf != NULL) {
-            size_t jpeg_len = 0;
-            bool ok = cam_camera_get_jpeg_copy(work_buf, work_cap, &jpeg_len, true, true, NULL);
-            if (ok && jpeg_len > 0) {
-                FoodTinyMlResult ml_res = {0};
-                bool ml_ok = cam_tinyml_classify_jpeg(work_buf, jpeg_len, &ml_res);
-
-                // Gửi mã món ăn ("com_trang".."tao" hoặc "none" nếu trống) sang YoloUNO bằng ESP-NOW
-                if (ml_ok) {
-                    cam_espnow_send_food_name(&ml_res);
-                }
-
-                // Tự gửi hình ảnh & tên món lên server CoreIOT theo chu kỳ khi đã có Wi-Fi STA
-                uint32_t now_ms = main_millis_now();
-                if (cam_wifi_is_sta_connected() &&
-                    (now_ms - last_upload_ms >= COREIOT_UPLOAD_INTERVAL_MS)) {
-                    int http_code = cam_coreiot_upload_frame(work_buf, jpeg_len, &ml_res);
-                    if (http_code != 0) {
-                        last_upload_ms = now_ms;
-                    }
-                }
-            }
+        // Chế độ offline: gửi mã món ăn sang YoloUNO bằng ESP-NOW
+        if (ml_ok) {
+          cam_espnow_send_food_name(&ml_res);
         }
-        vTaskDelay(pdMS_TO_TICKS(TINYML_INFER_INTERVAL_MS));
+      }
     }
+    vTaskDelay(pdMS_TO_TICKS(TINYML_INFER_INTERVAL_MS));
+  }
 }
 
 void app_main(void) {
-    vTaskDelay(pdMS_TO_TICKS(300));
-    printf("\n================================================================\n");
-    printf(" SMART SCALE - NODE 2: ESP32-S3 N16R8 CAM (MODULAR ESP-IDF)\n");
-    printf(" TinyML 5-Food Classifier + ESP-NOW Food TX + CoreIOT Direct\n");
-    printf("================================================================\n");
+  vTaskDelay(pdMS_TO_TICKS(300));
+  printf(
+      "\n================================================================\n");
+  printf(" SMART SCALE - NODE 2: ESP32-S3 N16R8 CAM (MODULAR ESP-IDF)\n");
+  printf(" TinyML 3-Food Classifier (Trung/Chuoi/Tao) + ESP-NOW Food TX + CoreIOT Direct\n");
+  printf("================================================================\n");
 
-    cam_wifi_init_nvs();
+  cam_wifi_init_nvs();
 
-    gpio_config_t boot_cfg = {
-        .pin_bit_mask = (1ULL << CAM_BOOT_PIN),
-        .mode         = GPIO_MODE_INPUT,
-        .pull_up_en   = GPIO_PULLUP_ENABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type    = GPIO_INTR_DISABLE
-    };
-    gpio_config(&boot_cfg);
+  gpio_config_t boot_cfg = {.pin_bit_mask = (1ULL << CAM_BOOT_PIN),
+                            .mode = GPIO_MODE_INPUT,
+                            .pull_up_en = GPIO_PULLUP_ENABLE,
+                            .pull_down_en = GPIO_PULLDOWN_DISABLE,
+                            .intr_type = GPIO_INTR_DISABLE};
+  gpio_config(&boot_cfg);
 
-    cam_camera_init();
-    cam_tinyml_init();
-    cam_coreiot_init();
+  cam_camera_init();
+  cam_tinyml_init();
+  cam_coreiot_init();
 
-    cam_wifi_load_prefs();
-    cam_wifi_init_stack();
-    cam_espnow_start_worker();
+  cam_wifi_load_prefs();
+  cam_wifi_init_stack();
+  cam_espnow_start_worker();
 
-    if (cam_wifi_get_ssid()[0] != '\0') {
-        cam_wifi_start_sta();
-    } else {
-        cam_wifi_start_ap();
-    }
+  if (cam_wifi_get_ssid()[0] != '\0') {
+    cam_wifi_start_sta();
+  } else {
+    cam_wifi_start_ap();
+  }
 
-    cam_http_start_servers();
+  cam_http_start_servers();
 
-    xTaskCreatePinnedToCore(
-        tinyml_coreiot_worker_task, "TinyMLCoreIoT", 8192, NULL, 3, NULL, 1);
+  xTaskCreatePinnedToCore(tinyml_coreiot_worker_task, "TinyMLCoreIoT", 8192,
+                          NULL, 3, NULL, 1);
 
-    ESP_LOGI(TAG, "All modules started cleanly.");
+  ESP_LOGI(TAG, "All modules started cleanly.");
 
-    while (1) {
-        cam_wifi_poll_loop_step();
-        vTaskDelay(pdMS_TO_TICKS(20));
-    }
+  while (1) {
+    cam_wifi_poll_loop_step();
+    vTaskDelay(pdMS_TO_TICKS(20));
+  }
 }

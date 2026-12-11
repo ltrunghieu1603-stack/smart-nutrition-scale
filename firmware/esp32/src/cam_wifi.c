@@ -33,9 +33,11 @@ static volatile uint32_t s_connect_start_ms    = 0;
 static volatile bool     s_pending_sta_switch  = false;
 static volatile uint32_t s_pending_sta_ms      = 0;
 static volatile bool     s_pending_ap_fallback = false;
-static volatile bool     s_need_espnow_reinit  = false;
-static volatile int      s_sta_retry_cnt       = 0;
-static esp_ip4_addr_t    s_sta_ip              = {0};
+static volatile bool     s_need_espnow_reinit     = false;
+static volatile int      s_sta_retry_cnt          = 0;
+static volatile bool     s_auto_reconnect_enabled = true;
+static volatile uint32_t s_last_reconnect_ms      = 0;
+static esp_ip4_addr_t    s_sta_ip                 = {0};
 
 static inline uint32_t wifi_millis_now(void) {
   return (uint32_t)(esp_timer_get_time() / 1000ULL);
@@ -215,6 +217,7 @@ void cam_wifi_start_ap(void) {
   s_is_ap_mode = true;
   s_connecting = false;
   s_sta_connected = false;
+  s_last_reconnect_ms = wifi_millis_now();
 
   esp_wifi_disconnect();
   esp_wifi_stop();
@@ -245,12 +248,13 @@ void cam_wifi_start_ap(void) {
 }
 
 void cam_wifi_start_sta(void) {
-    s_is_ap_mode          = false;
-    s_sta_connected       = false;
-    s_connecting          = true;
-    s_pending_ap_fallback = false;
-    s_sta_retry_cnt       = 0;
-    s_connect_start_ms    = wifi_millis_now();
+    s_is_ap_mode             = false;
+    s_sta_connected          = false;
+    s_connecting             = true;
+    s_pending_ap_fallback    = false;
+    s_auto_reconnect_enabled = true;
+    s_sta_retry_cnt          = 0;
+    s_connect_start_ms       = wifi_millis_now();
 
   esp_wifi_stop();
 
@@ -283,7 +287,8 @@ void cam_wifi_poll_loop_step(void) {
   if (gpio_get_level(CAM_BOOT_PIN) == 0) {
     vTaskDelay(pdMS_TO_TICKS(100));
     if (gpio_get_level(CAM_BOOT_PIN) == 0 && !s_is_ap_mode) {
-      ESP_LOGI(TAG, "[BOOT] Returning to AP Mode (192.168.4.1)...");
+      ESP_LOGI(TAG, "[BOOT] Returning to AP Mode (192.168.4.1), auto-reconnect paused...");
+      s_auto_reconnect_enabled = false;
       cam_wifi_start_ap();
     }
   }
@@ -307,6 +312,46 @@ void cam_wifi_poll_loop_step(void) {
     if (wifi_millis_now() - s_connect_start_ms > CAM_WIFI_TIMEOUT_MS) {
       ESP_LOGW(TAG, "STA connection timeout -> Falling back to AP Mode.");
       cam_wifi_start_ap();
+    }
+  }
+
+  if (s_is_ap_mode && s_auto_reconnect_enabled && !s_pending_sta_switch &&
+      s_wifi_ssid[0] != '\0') {
+    uint32_t now_ms = wifi_millis_now();
+    if ((uint32_t)(now_ms - s_last_reconnect_ms) >= CAM_WIFI_RECONNECT_INTERVAL_MS) {
+      s_last_reconnect_ms = now_ms;
+
+      wifi_sta_list_t sta_list = {0};
+      if (esp_wifi_ap_get_sta_list(&sta_list) == ESP_OK && sta_list.num > 0) {
+        ESP_LOGI(TAG, "[Auto-Reconnect] Skipped (%d client(s) connected to AP)",
+                 sta_list.num);
+      } else {
+        wifi_scan_config_t scan_cfg = {0};
+        scan_cfg.ssid = (uint8_t *)s_wifi_ssid;
+        scan_cfg.show_hidden = true;
+        scan_cfg.scan_type = WIFI_SCAN_TYPE_ACTIVE;
+        scan_cfg.scan_time.active.min = 30;
+        scan_cfg.scan_time.active.max = 80;
+
+        esp_err_t scan_err = esp_wifi_scan_start(&scan_cfg, true);
+        if (scan_err == ESP_OK) {
+          uint16_t ap_num = 1;
+          wifi_ap_record_t ap_rec = {0};
+          if (esp_wifi_scan_get_ap_records(&ap_num, &ap_rec) == ESP_OK &&
+              ap_num > 0 &&
+              strcmp((const char *)ap_rec.ssid, s_wifi_ssid) == 0) {
+            ESP_LOGI(TAG,
+                     "[Auto-Reconnect] Found SSID '%s' (CH=%u, RSSI=%d) -> switching to STA...",
+                     s_wifi_ssid, (unsigned)ap_rec.primary, (int)ap_rec.rssi);
+            cam_wifi_start_sta();
+          } else {
+            esp_wifi_set_channel(ESPNOW_FALLBACK_CHANNEL, WIFI_SECOND_CHAN_NONE);
+          }
+        } else {
+          ESP_LOGW(TAG, "[Auto-Reconnect] Scan failed: %s",
+                   esp_err_to_name(scan_err));
+        }
+      }
     }
   }
 }

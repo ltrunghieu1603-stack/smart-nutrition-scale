@@ -147,19 +147,28 @@ static esp_err_t handle_detect(httpd_req_t *req) {
     FoodTinyMlResult ml_res = {0};
     bool espnow_sent = false;
     int coreiot_http = 0;
+    bool tinyml_active = !cam_wifi_is_sta_connected();
 
     if (ok && jpeg_len > 0) {
-        if (cam_tinyml_classify_jpeg(tmp, jpeg_len, &ml_res)) {
-            espnow_sent = cam_espnow_send_food_name(&ml_res);
+        if (tinyml_active) {
+            if (cam_tinyml_classify_jpeg(tmp, jpeg_len, &ml_res)) {
+                espnow_sent = cam_espnow_send_food_name(&ml_res);
+            }
+        } else {
+            strncpy(ml_res.food_key, "none", sizeof(ml_res.food_key) - 1);
+            strncpy(ml_res.food_name, "Gemini Cloud Mode", sizeof(ml_res.food_name) - 1);
+            ml_res.valid = false;
+            ml_res.confidence = 0.0f;
         }
-        coreiot_http = cam_coreiot_upload_frame(tmp, jpeg_len, &ml_res);
     }
     free(tmp);
 
     cJSON *root = cJSON_CreateObject();
     cJSON_AddBoolToObject(root, "ok", ok);
+    cJSON_AddBoolToObject(root, "tinyml_active", tinyml_active);
     cJSON_AddStringToObject(root, "food_name", ml_res.food_name[0] ? ml_res.food_name : "Chua nhan dien");
     cJSON_AddNumberToObject(root, "food_id", ml_res.food_id);
+    cJSON_AddStringToObject(root, "food_key", ml_res.food_key);
     cJSON_AddNumberToObject(root, "confidence", roundf(ml_res.confidence * 100.0f) / 100.0f);
     cJSON_AddBoolToObject(root, "valid", ml_res.valid);
     cJSON_AddNumberToObject(root, "inference_us", (double)ml_res.inference_us);
@@ -186,8 +195,17 @@ static esp_err_t handle_status(httpd_req_t *req) {
     char err_str[16] = {0};
     snprintf(err_str, sizeof(err_str), "0x%x", (unsigned)cam_camera_get_last_err());
 
+    bool tinyml_active = !cam_wifi_is_sta_connected();
     FoodTinyMlResult ml_res = {0};
-    cam_tinyml_get_last_result(&ml_res);
+    if (tinyml_active) {
+        cam_tinyml_get_last_result(&ml_res);
+    } else {
+        strncpy(ml_res.food_key, "none", sizeof(ml_res.food_key) - 1);
+        strncpy(ml_res.food_name, "Gemini Cloud Mode", sizeof(ml_res.food_name) - 1);
+        ml_res.valid = false;
+        ml_res.confidence = 0.0f;
+        ml_res.inference_us = 0;
+    }
 
     CoreIotUploadStats ci = {0};
     cam_coreiot_get_stats(&ci);
@@ -202,8 +220,11 @@ static esp_err_t handle_status(httpd_req_t *req) {
     cJSON_AddBoolToObject(root, "ap_mode", cam_wifi_is_ap_mode());
     cJSON_AddNumberToObject(root, "rssi", cam_wifi_get_rssi());
     cJSON_AddNumberToObject(root, "psram_free", (double)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    cJSON_AddBoolToObject(root, "tinyml_active", tinyml_active);
     cJSON_AddStringToObject(root, "food_name", ml_res.food_name);
+    cJSON_AddStringToObject(root, "food_key", ml_res.food_key);
     cJSON_AddNumberToObject(root, "food_confidence", roundf(ml_res.confidence * 100.0f) / 100.0f);
+    cJSON_AddBoolToObject(root, "food_valid", ml_res.valid);
     cJSON_AddNumberToObject(root, "tinyml_us", (double)ml_res.inference_us);
     cJSON_AddNumberToObject(root, "espnow_triggers", (double)cam_espnow_get_trigger_count());
     cJSON_AddNumberToObject(root, "espnow_food_tx", (double)cam_espnow_get_food_tx_count());
@@ -237,8 +258,17 @@ static esp_err_t handle_cam_root(httpd_req_t *req) {
                  cam_camera_get_sensor_name(), (unsigned)cam_camera_get_last_err());
     }
 
+    bool tinyml_active = !cam_wifi_is_sta_connected();
     FoodTinyMlResult ml_res = {0};
-    cam_tinyml_get_last_result(&ml_res);
+    char ml_pill_txt[96] = {0};
+    if (tinyml_active) {
+        cam_tinyml_get_last_result(&ml_res);
+        snprintf(ml_pill_txt, sizeof(ml_pill_txt), "TinyML Offline: %s (%.0f%%)",
+                 ml_res.food_name[0] ? ml_res.food_name : "Chua nhan dien",
+                 ml_res.confidence * 100.0f);
+    } else {
+        snprintf(ml_pill_txt, sizeof(ml_pill_txt), "AI Mode: Gemini Cloud (Wi-Fi)");
+    }
 
     CoreIotUploadStats ci = {0};
     cam_coreiot_get_stats(&ci);
@@ -259,7 +289,7 @@ static esp_err_t handle_cam_root(httpd_req_t *req) {
         html, html_cap,
         "<!DOCTYPE html>"
         "<html lang=\"vi\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-        "<title>ESP32-S3 SmartScale Camera (TinyML + CoreIOT)</title>"
+        "<title>ESP32-S3 SmartScale Camera</title>"
         "<style>"
         "body{background:#121519;color:#eef2f7;font-family:system-ui,sans-serif;max-width:680px;margin:0 auto;padding:16px}"
         ".card{background:#1e2229;border:1px solid #2c323d;border-radius:12px;padding:16px;margin-bottom:14px}"
@@ -278,20 +308,20 @@ static esp_err_t handle_cam_root(httpd_req_t *req) {
         ".empty{padding:28px 12px;text-align:center;color:#7f8c9d;border:1px dashed #384152;border-radius:8px;margin-top:8px}"
         "</style></head><body>"
         "<div class=\"card\">"
-        "<h2 style=\"margin-top:0;color:#7cc4ff\">ESP32-S3 CAM - TINYML + COREIOT</h2>"
+        "<h2 style=\"margin-top:0;color:#7cc4ff\">ESP32-S3 SMARTSCALE CAMERA</h2>"
         "<p>Sensor: <b>%s</b> | IP: <b>%s</b> | MAC: <b>%s</b></p>"
-        "<p><span class=\"pill\" id=\"mlPill\">TinyML: %s (%.0f%%)</span>"
+        "<p><span class=\"pill\" id=\"mlPill\">%s</span>"
         "<span class=\"pill ci\" id=\"ciPill\">CoreIOT OK: %u | ESP-NOW TX: %u</span></p>"
         "<img id=\"liveImg\" alt=\"Camera Live 640x480\">"
         "<p id=\"liveStat\" class=\"meta\">Đang kết nối luồng Live...</p>"
         "<div class=\"row\">"
-        "<button class=\"cap\" onclick=\"detectAndCapture()\">Chụp + Nhận diện TinyML + Gửi CoreIOT</button>"
+        "<button class=\"cap\" onclick=\"detectAndCapture()\">Chụp ảnh &amp; Kiểm tra AI</button>"
         "<button id=\"btnLive\" class=\"sec\" onclick=\"toggleLive()\">Tạm dừng Live</button>"
         "</div>"
         "</div>"
         "<div class=\"card\">"
         "<h3 style=\"margin-top:0\">Ảnh đã chụp</h3>"
-        "<div id=\"snapEmpty\" class=\"empty\">Bấm nút <b>Chụp + Nhận diện</b> ở trên để chụp ảnh, gửi tên món sang YoloUNO và đẩy lên CoreIOT.</div>"
+        "<div id=\"snapEmpty\" class=\"empty\">Bấm nút <b>Chụp ảnh &amp; Kiểm tra AI</b> ở trên (khi có Wi-Fi, nhận diện do Gateway Gemini đảm nhiệm; khi mất Wi-Fi chạy TinyML offline + ESP-NOW).</div>"
         "<div id=\"snapWrap\" style=\"display:none\">"
         "<img id=\"snapImg\" alt=\"Snapshot 640x480\">"
         "<p id=\"snapStat\" class=\"meta\"></p>"
@@ -336,18 +366,18 @@ static esp_err_t handle_cam_root(httpd_req_t *req) {
         "const st=document.getElementById('snapStat');"
         "document.getElementById('snapEmpty').style.display='none';"
         "document.getElementById('snapWrap').style.display='block';"
-        "st.innerText='Đang chụp, chạy TinyML và gửi CoreIOT...';"
+        "st.innerText='Đang chụp ảnh và kiểm tra trạng thái AI...';"
         "try{"
         "const dr=await fetch('/detect?t='+Date.now());"
         "const d=await dr.json();"
-        "document.getElementById('mlPill').innerText='TinyML: '+d.food_name+' ('+Math.round(d.confidence*100)+'%%)';"
+        "document.getElementById('mlPill').innerText=d.tinyml_active?('TinyML Offline: '+d.food_name+' ('+Math.round(d.confidence*100)+'%%)'):'AI Mode: Gemini Cloud (Wi-Fi)';"
         "const r=await fetch('/capture?t='+Date.now());"
         "const b=await r.blob();"
         "if(snapUrl)URL.revokeObjectURL(snapUrl);"
         "snapUrl=URL.createObjectURL(b);"
         "document.getElementById('snapImg').src=snapUrl;"
         "const dl=document.getElementById('dlBtn');dl.href=snapUrl;dl.download='cam_'+Date.now()+'.jpg';"
-        "st.innerText='Món: '+d.food_name+' ('+Math.round(d.confidence*100)+'%%, '+d.inference_us+' us) | ESP-NOW: '+(d.espnow_sent?'OK':'SKIP')+' | CoreIOT HTTP: '+d.coreiot_http;"
+        "st.innerText=d.tinyml_active?('TinyML: '+d.food_name+' ('+Math.round(d.confidence*100)+'%%, '+d.inference_us+' us) | ESP-NOW: '+(d.espnow_sent?'OK':'SKIP')):'Chế độ Wi-Fi: Đã chụp ảnh (TinyML tắt, Gateway Gemini đảm nhiệm nhận diện)';"
         "}catch(err){st.innerText='Lỗi: '+err.message;}"
         "}"
         "function saveConfig(e){"
@@ -358,13 +388,13 @@ static esp_err_t handle_cam_root(httpd_req_t *req) {
         "fetch('/connect?ssid='+s+'&pass='+p+'&token='+t).then(r=>r.text()).then(txt=>document.getElementById('msg').innerText=txt);"
         "}"
         "setInterval(()=>{fetch('/status').then(r=>r.json()).then(s=>{"
-        "document.getElementById('mlPill').innerText='TinyML: '+s.food_name+' ('+Math.round(s.food_confidence*100)+'%%)';"
+        "document.getElementById('mlPill').innerText=s.tinyml_active?('TinyML Offline: '+s.food_name+' ('+Math.round(s.food_confidence*100)+'%%)'):'AI Mode: Gemini Cloud (Wi-Fi)';"
         "document.getElementById('ciPill').innerText='CoreIOT OK: '+s.coreiot_ok+' | ESP-NOW TX: '+s.espnow_food_tx;"
         "}).catch(()=>{});},3000);"
         "startLive();"
         "</script></body></html>",
         cam_info, ip_str, cam_wifi_get_mac_str(),
-        ml_res.food_name, ml_res.confidence * 100.0f,
+        ml_pill_txt,
         (unsigned)ci.upload_ok, (unsigned)cam_espnow_get_food_tx_count(),
         escaped_ssid, escaped_tok);
 

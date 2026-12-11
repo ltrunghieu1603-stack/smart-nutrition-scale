@@ -197,15 +197,14 @@ static void espnow_capture_worker_task(void *pvParameters) {
                sender_mac[3], sender_mac[4], sender_mac[5], delta_w,
                (unsigned)jpeg_bytes);
 
-      // 2. Chạy TinyML nhận diện món ăn, gửi chuỗi tên món sang YoloUNO & đẩy
-      // ảnh lên CoreIOT
-      if (got_frame && jpeg_bytes > 0) {
+      // 2. Chỉ chạy TinyML nhận diện món ăn khi mất Wi-Fi (chế độ offline).
+      // Khi đã kết nối Wi-Fi STA -> tắt TinyML để Gateway nhận diện bằng Gemini API.
+      if (got_frame && jpeg_bytes > 0 && !cam_wifi_is_sta_connected()) {
         FoodTinyMlResult ml_res = {0};
         if (cam_tinyml_classify_jpeg(work_buf, jpeg_bytes, &ml_res) &&
             ml_res.valid) {
           cam_espnow_send_food_name(&ml_res);
         }
-        cam_coreiot_upload_frame(work_buf, jpeg_bytes, &ml_res);
       }
     }
   }

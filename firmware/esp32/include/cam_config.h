@@ -32,12 +32,13 @@
 // ============================================================================
 // 2. CẤU HÌNH WI-FI MẶC ĐỊNH & ACCESS POINT CẤU HÌNH NHANH
 // ============================================================================
-#define DEFAULT_WIFI_SSID "Trung Hieu"
-#define DEFAULT_WIFI_PASSWORD "abcdabcd"
+#define DEFAULT_WIFI_SSID "Anonymous"
+#define DEFAULT_WIFI_PASSWORD "12345678"
 
 #define CAM_AP_SSID "SmartScale-Cam"
 #define CAM_AP_PASS "12345678"
 #define CAM_WIFI_TIMEOUT_MS 8000
+#define CAM_WIFI_RECONNECT_INTERVAL_MS 10000
 
 // ============================================================================
 // 3. CẤU HÌNH COREIOT DIRECT UPLOAD (HTTP TELEMETRY API)
@@ -50,11 +51,11 @@
 #define COREIOT_UPLOAD_INTERVAL_MS 5000
 
 // ============================================================================
-// 4. CẤU HÌNH TINYML NHẬN DIỆN 5 MÓN ĂN CƠ BẢN TRÊN ESP32-S3
+// 4. CẤU HÌNH TINYML OFFLINE NHẬN DIỆN 3 MÓN ĂN CƠ BẢN TRÊN ESP32-S3
 // ============================================================================
-#define TINYML_INFER_INTERVAL_MS      3000
-#define TINYML_FOOD_CONF_THRESH       0.65f
-#define TINYML_FOOD_CLASS_COUNT       3
+#define TINYML_INFER_INTERVAL_MS 3000
+#define TINYML_FOOD_CONF_THRESH 0.65f
+#define TINYML_FOOD_CLASS_COUNT 3
 
 // ============================================================================
 // 5. CẤU TRÚC GÓI TIN ĐỒNG BỘ ESP-NOW (T06) GIỮA ESP32-S3 CAM & YOLOUNO
