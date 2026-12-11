@@ -78,15 +78,23 @@ int cam_coreiot_upload_frame(const uint8_t *jpeg_buf, size_t jpeg_len, const Foo
     float conf       = (ml_res != NULL) ? ml_res->confidence : 0.0f;
     uint32_t infer_u = (ml_res != NULL) ? ml_res->inference_us : 0;
 
+    char pending_str[64];
+    if (ml_res != NULL && ml_res->valid && ml_res->food_name[0] != '\0') {
+        snprintf(pending_str, sizeof(pending_str), "%s (%.0f%%)", ml_res->food_name, conf * 100.0f);
+    } else {
+        snprintf(pending_str, sizeof(pending_str), "Chua dat mon");
+    }
+
     int json_len = snprintf(
         s_json_buf, COREIOT_JSON_BUF_CAP,
         "{\"cam_image_b64\":\"%s\","
         "\"active_food_name\":\"%s\","
+        "\"pending_food_str\":\"%s\","
         "\"food_confidence\":%.2f,"
         "\"cam_status_str\":\"ESP32-S3 TinyML Direct\","
         "\"cam_online\":true,"
         "\"tinyml_inference_us\":%u}",
-        s_b64_buf, food_name, conf, (unsigned)infer_u);
+        s_b64_buf, food_name, pending_str, conf, (unsigned)infer_u);
 
     if (json_len <= 0 || json_len >= (int)COREIOT_JSON_BUF_CAP) {
         s_upload_err++;

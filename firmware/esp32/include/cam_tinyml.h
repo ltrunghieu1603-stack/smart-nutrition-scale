@@ -17,5 +17,6 @@ typedef struct {
 bool cam_tinyml_init(void);
 bool cam_tinyml_classify_jpeg(const uint8_t *jpeg_buf, size_t jpeg_len, FoodTinyMlResult *out_res);
 void cam_tinyml_get_last_result(FoodTinyMlResult *out_res);
+void cam_tinyml_reset(void);
 
 #endif // CAM_TINYML_H

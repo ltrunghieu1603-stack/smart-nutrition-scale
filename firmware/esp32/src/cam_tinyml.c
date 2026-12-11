@@ -317,3 +317,21 @@ void cam_tinyml_get_last_result(FoodTinyMlResult *out_res) {
     *out_res = s_last_res;
   }
 }
+
+void cam_tinyml_reset(void) {
+  FoodTinyMlResult empty = {
+      .food_id = FOOD_CLASS_BACKGROUND,
+      .food_key = "none",
+      .food_name = "Chua dat mon",
+      .confidence = 0.0f,
+      .valid = false,
+      .inference_us = 0,
+  };
+  if (s_ml_mutex != NULL &&
+      xSemaphoreTake(s_ml_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
+    s_last_res = empty;
+    xSemaphoreGive(s_ml_mutex);
+  } else {
+    s_last_res = empty;
+  }
+}
