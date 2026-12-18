@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cân Thông Minh &amp; Theo Dõi Dinh Dưỡng (HK261 - HCMUT)</title>
+  <style>
+    :root {
+      --navy-top: #0a2a43;
+      --subbar: #17191d;
+      --sidebar: #1c1f24;
+      --bg-main: #121417;
+      --card-bg: #202329;
+      --card-border: #2c313a;
+      --blue-btn: #1b6ca8;
+      --blue-btn-hover: #2280c6;
+      --blue-bar: #1d8cf8;
+      --amber-bar: #f5a623;
+      --orange-bar: #e66414;
+      --green-on: #2ecc71;
+      --danger: #ff5252;
+      --text-main: #f1f5f9;
+      --text-sub: #9ba5b4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* 1. TOP UNIVERSITY HEADER BANNER */
+    .uni-banner {
+      background: linear-gradient(90deg, #082338 0%, #0d3554 55%, #09263d 100%);
+      border-bottom: 1px solid #1d4d73;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .uni-left { display: flex; align-items: center; gap: 10px; }
+    .uni-badge {
+      width: 36px; height: 36px; border-radius: 6px;
+      background: linear-gradient(135deg, #c0392b, #e67e22);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.72rem; color: #fff; border: 1px solid #ffd180;
+      letter-spacing: -0.5px; text-align: center; line-height: 1.05;
+    }
+    .uni-meta .l1 { font-size: 0.76rem; color: #cbd5e1; font-weight: 600; }
+    .uni-meta .l2 { font-size: 0.84rem; color: #ffffff; font-weight: 800; }
+    .uni-title {
+      font-size: 1.04rem; font-weight: 800; color: #ffffff;
+      letter-spacing: 0.3px; text-transform: uppercase;
+    }
+
+    /* 2. COREIOT SUB-TOOLBAR */
+    .subbar {
+      background: var(--subbar);
+      border-bottom: 1px solid #282c34;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-row { display: flex; align-items: center; gap: 16px; }
+    .coreiot-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 1.12rem; font-weight: 700; color: #fff;
+    }
+    .coreiot-hex {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: #2b313c; border: 1.5px solid #63b3ed;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; color: #63b3ed; font-weight: 900;
+    }
+    .dash-crumb { color: #cbd5e1; font-size: 0.9rem; padding-left: 14px; border-left: 1px solid #323843; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-btn {
+      background: #252a33; color: #e2e8f0; border: 1px solid #384150;
+      padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tb-btn:hover { background: #303846; border-color: #569cd6; }
+    .tb-btn.sim-active { background: #174978; border-color: #4da8ff; color: #fff; }
+    .nano-pill {
+      padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+      background: #1d2c22; color: #55efc4; border: 1px solid #2ecc71;
+    }
+    .unit-switch-wrap {
+      display: inline-flex; background: #12161d; border: 1px solid #384150;
+      border-radius: 6px; overflow: hidden;
+    }
+    .unit-btn {
+      background: transparent; color: #9ba5b4; border: none;
+      padding: 5px 11px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .unit-btn.active { background: #1b6ca8; color: #ffffff; }
+
+    /* 3. WORKSPACE LAYOUT */
+    .workspace { display: flex; flex: 1; min-height: 0; }
+    .sidebar {
+      width: 220px; min-width: 220px;
+      background: var(--sidebar);
+      border-right: 1px solid #282c34;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 12px 0;
+    }
+    .nav-list { list-style: none; }
+    .nav-item {
+      padding: 11px 18px; font-size: 0.88rem; color: #c8d1dc;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      border-left: 3px solid transparent; transition: background 0.15s;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: #282d36; color: #fff; border-left-color: #3498db; font-weight: 600;
+    }
+    .side-info {
+      margin: 14px 16px; padding-top: 12px; border-top: 1px solid #2c313c;
+      font-size: 0.84rem; line-height: 1.65;
+    }
+    .side-info a { color: #f5b041; text-decoration: none; font-weight: 700; }
+    .side-info a:hover { text-decoration: underline; }
+    .disc-badge { cursor: pointer; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+    .disc-on { color: #2ecc71; background: rgba(46, 204, 113, 0.14); }
+    .disc-off { color: #e74c3c; background: rgba(231, 76, 60, 0.14); }
+    .iot-graphic { padding: 10px 16px 6px; text-align: center; color: var(--text-sub); font-size: 0.82rem; }
+    .gw-status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: #2ecc71; }
+
+    /* MAIN CONTENT */
+    .main-area { flex: 1; padding: 14px; overflow-y: auto; }
+
+    /* COLLAPSIBLE SIMULATOR DRAWER */
+    .sim-drawer {
+      background: linear-gradient(180deg, #192433 0%, #161d27 100%);
+      border: 1px solid #2c5282; border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 14px; display: none;
+    }
+    .sim-drawer.open { display: block; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .sim-top h3 { font-size: 0.86rem; color: #7cc4ff; text-transform: uppercase; }
+    .sim-presets { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .preset-btn {
+      background: #233449; color: #e2e8f0; border: 1px solid #3b5bdb;
+      padding: 7px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn:hover { background: #2d4663; }
+    .preset-btn.warn { border-color: #e67e22; color: #ffd8a8; }
+    .sim-custom {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px;
+      padding-top: 10px; border-top: 1px dashed #2d435e;
+    }
+    .sim-custom input, .sim-custom select {
+      background: #11161d; color: #fff; border: 1px solid #394b61;
+      padding: 7px 10px; border-radius: 6px; font-size: 0.82rem;
+    }
+
+    /* THRESHOLD HERO BANNER (4-MACRO ALARM) */
+    .threshold-banner {
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(125deg, #064e3b 0%, #0f766e 55%, #0369a1 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 6px 20px rgba(6, 95, 70, 0.25);
+      transition: all 0.35s ease;
+    }
+    .tb-left { display: flex; align-items: center; gap: 12px; }
+    .tb-dot { width: 13px; height: 13px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; }
+    .tb-title { font-size: 0.96rem; font-weight: 800; color: #fff; letter-spacing: 0.2px; }
+    .tb-sub { font-size: 0.8rem; color: rgba(255,255,255,0.88); margin-top: 2px; }
+    .tb-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tb-chip {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      color: #fff; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+
+    body.calo-warn .threshold-banner {
+      background: linear-gradient(125deg, #92400e 0%, #d97706 60%, #f59e0b 100%);
+      border-color: rgba(253, 224, 71, 0.55);
+    }
+    body.calo-warn .tb-dot { background: #fde047; box-shadow: 0 0 12px #fde047; }
+
+    @keyframes alertBannerGlow {
+      0%, 100% { box-shadow: 0 4px 18px rgba(220, 38, 38, 0.42); }
+      50% { box-shadow: 0 6px 30px rgba(239, 68, 68, 0.78); }
+    }
+    @keyframes pulseWarn { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+    body.calo-over .threshold-banner {
+      background: linear-gradient(125deg, #7f1d1d 0%, #dc2626 55%, #e11d48 100%);
+      border: 2px solid #fca5a5;
+      animation: alertBannerGlow 1.5s infinite;
+    }
+    body.calo-over .tb-dot { background: #ffffff; box-shadow: 0 0 14px #fff; animation: pulseWarn 0.9s infinite; }
+    body.calo-over .tb-chip.pct { background: #fff; color: #b91c1c; border-color: #fff; }
+
+    /* DASHBOARD GRID */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: linear-gradient(180deg, #22262e 0%, #1c2026 100%);
+      border: 1px solid #2e3440;
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .card-title {
+      font-size: 0.82rem; font-weight: 800; color: #f1f5f9;
+      text-transform: uppercase; letter-spacing: 0.35px; margin-bottom: 10px;
+    }
+    .card-hdr-row .card-title { margin-bottom: 0; }
+    .card-title span { color: var(--text-sub); font-weight: 500; text-transform: none; }
+    .status-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    body.calo-warn #macroCard {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #292319 0%, #1e1c18 100%);
+    }
+    body.calo-warn #caloStatusPill { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: #f59e0b; }
+    body.calo-over #macroCard {
+      border: 2px solid #ef4444;
+      background: linear-gradient(180deg, #35161b 0%, #231519 100%);
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.28);
+    }
+    body.calo-over #caloStatusPill { background: #dc2626; color: #fff; border-color: #fca5a5; }
+    body.calo-over #aiCard {
+      border: 1.5px solid #ef4444;
+      background: linear-gradient(180deg, #2d181c 0%, #1e171a 100%);
+    }
+    body.calo-over #aiCard .ai-orb {
+      background: radial-gradient(circle at 30% 30%, #ff7675, #c0392b);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.55);
+    }
+    body.calo-over #aiCard .ai-bubble {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(20, 12, 14, 0.75);
+    }
+
+    /* CARD 1: CAMERA + AUTO SCAN */
+    .cam-frame-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: #0d0f12; border-radius: 8px; overflow: hidden; border: 1px solid #2e3440;
+    }
+    .cam-frame-wrap img, .cam-frame-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #webrtcVideo { display: none; }
+    .cam-footer {
+      margin-top: 8px; font-size: 0.79rem; color: var(--text-sub);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .scan-banner {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: #17212b; border: 1px solid #2b445e;
+      font-size: 0.82rem; color: #bae6fd; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .scan-banner.detected {
+      background: rgba(16, 185, 129, 0.14); border-color: #10b981; color: #6ee7b7;
+    }
+
+    /* CARD 2: MERGED CALO + 4 MACRO PROGRESS */
+    .gauge-box { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 10px; }
+    .gauge-svg { width: 175px; height: 120px; overflow: visible; }
+    .remain-txt { font-size: 0.94rem; font-weight: 700; color: #4cd137; margin-top: 2px; }
+    .remain-txt.over { color: var(--danger); animation: pulseWarn 1.2s infinite; }
+    .goal-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 4px; }
+    .macro-row { margin-bottom: 10px; }
+    .macro-row:last-child { margin-bottom: 0; }
+    .macro-hdr { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 4px; }
+    .macro-hdr b.warn { color: #fbbf24; }
+    .macro-hdr b.over { color: #ff7675; }
+    .progress-track { width: 100%; height: 9px; background: #313640; border-radius: 8px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 8px; transition: width 0.35s ease; }
+    .progress-fill.warn { background: #f59e0b !important; }
+    .progress-fill.over { background: linear-gradient(90deg, #ff7675, #dc2626) !important; }
+
+    /* CARD 3: SCALE, PENDING SCAN & MEAL MENU */
+    .scale-readout { text-align: center; margin-top: 2px; }
+    .scale-big { font-size: 2.75rem; font-weight: 800; line-height: 1.05; color: #ffffff; }
+    .scale-dish { font-size: 0.92rem; color: #e2e8f0; margin-top: 4px; font-weight: 600; }
+    .pending-box {
+      margin: 8px 0; padding: 9px 11px; border-radius: 8px;
+      background: #171d24; border: 1px dashed #3b526b; font-size: 0.82rem;
+    }
+    .pending-box.ready {
+      background: rgba(16, 185, 129, 0.14); border: 1px solid #10b981;
+    }
+    .pending-box .pb-title { font-weight: 800; color: #34d399; font-size: 0.85rem; }
+    .pending-box .pb-meta { color: #cbd5e1; font-size: 0.78rem; margin-top: 2px; }
+    .scale-badges {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      margin: 6px 0 8px; flex-wrap: wrap; font-size: 0.75rem;
+    }
+    .badge-online {
+      background: rgba(46, 204, 113, 0.16); color: #2ecc71;
+      border: 1px solid #27ae60; padding: 3px 10px; border-radius: 14px; font-weight: 700;
+    }
+    .badge-anom {
+      background: rgba(255, 82, 82, 0.2); color: #ff7675;
+      border: 1px solid #ff5252; padding: 3px 9px; border-radius: 14px; font-weight: 700;
+    }
+    .action-btn {
+      width: 100%; background: var(--blue-btn); color: #ffffff;
+      border: 1px solid #2d89c8; border-radius: 6px; padding: 10px 12px;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer; transition: background 0.15s;
+    }
+    .action-btn:hover { background: var(--blue-btn-hover); }
+    .action-btn.accept { background: #059669; border-color: #10b981; margin-bottom: 8px; }
+    .action-btn.accept:hover { background: #047857; }
+    .action-btn.secondary { background: #2c3545; border-color: #465369; font-size: 0.78rem; padding: 6px; }
+    .menu-list {
+      list-style: none; margin: 6px 0 10px; min-height: 60px; max-height: 120px;
+      overflow-y: auto; padding: 2px 4px; font-size: 0.86rem; color: #e2e8f0;
+    }
+    .menu-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 0; border-bottom: 1px dashed #2d333f;
+    }
+    .menu-list li .rm { color: #ff7675; cursor: pointer; font-weight: 800; padding: 0 5px; }
+
+    /* CARD 4: GEMINI AI ASSISTANT */
+    .ai-card-wide { grid-column: span 2; }
+    .ai-wrap { display: flex; gap: 12px; align-items: flex-start; margin-top: 4px; flex: 1; }
+    .ai-orb {
+      width: 44px; height: 44px; min-width: 44px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #74b9ff, #5f27cd);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.92rem; color: #fff;
+      box-shadow: 0 0 14px rgba(116, 185, 255, 0.45);
+    }
+    .ai-bubble {
+      background: #181b20; border: 1px solid #303744; border-radius: 10px;
+      padding: 12px 14px; font-size: 0.87rem; line-height: 1.55; color: #e2e8f0; flex: 1;
+    }
+    .ai-bubble b { color: #7cc4ff; }
+
+    /* CARD 5: LCD 1602 POWER CONTROL */
+    .oled-ctrl-list { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; }
+    .ios-switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #3d4452; transition: 0.22s; border-radius: 26px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px;
+      left: 3px; bottom: 3px; background-color: white; transition: 0.22s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--green-on); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* CARD 6: MEAL LOGS */
+    .logs-card { grid-column: 1 / -1; }
+    .log-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .log-table tr { border-bottom: 1px solid #2b303a; }
+    .log-table tr:last-child { border-bottom: none; }
+    .log-table td { padding: 9px 6px; }
+    .log-table td.num { text-align: right; font-weight: 600; width: 120px; color: #dbe4ee; }
+
+    /* PROFILE MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(6, 10, 16, 0.78); z-index: 1000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #1b2028; border: 1px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 520px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-hdr h3 { font-size: 1rem; color: #7cc4ff; }
+    .modal-close { background: none; border: none; color: #9ba5b4; font-size: 1.4rem; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.78rem; color: #9ba5b4; font-weight: 600; }
+    .form-field input, .form-field select {
+      background: #11151b; color: #fff; border: 1px solid #354152;
+      padding: 8px 10px; border-radius: 6px; font-size: 0.86rem;
+    }
+    .goal-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .goal-pill {
+      padding: 8px 6px; border-radius: 6px; border: 1px solid #38465a;
+      background: #131820; color: #cbd5e1; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .goal-pill.active { background: #1b6ca8; border-color: #4da8ff; color: #fff; }
+    .preview-card {
+      margin-top: 12px; background: #131820; border: 1px solid #2b3a4f;
+      border-radius: 8px; padding: 10px 12px; font-size: 0.82rem;
+    }
+    .preview-macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+    .preview-macros div { background: #1c232d; padding: 6px 4px; border-radius: 6px; }
+    .preview-macros b { display: block; font-size: 0.95rem; color: #fff; margin-top: 2px; }
+    .goal-link { color: #63b3ed; cursor: pointer; text-decoration: underline; font-size: 0.8rem; margin-left: 6px; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 999;
+      background: #1b6ca8; color: #fff; padding: 10px 16px; border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45); font-size: 0.86rem; font-weight: 600;
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .ai-card-wide { grid-column: auto; }
+      .sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. HEADER -->
+  <header class="uni-banner">
+    <div class="uni-left">
+      <div class="uni-badge">BK<br/>HCMUT</div>
+      <div class="uni-meta">
+        <div class="l1">ĐẠI HỌC QUỐC GIA TP.HCM - KHOA KH&amp;KT MÁY TÍNH</div>
+        <div class="l2">BTL INTERNET OF THINGS (HK 261)</div>
+      </div>
+    </div>
+    <div class="uni-title">CÂN THÔNG MINH &amp; TỰ ĐỘNG NHẬN DIỆN MÓN ĂN - HK261</div>
+  </header>
+
+  <!-- 2. TOOLBAR -->
+  <div class="subbar">
+    <div class="brand-row">
+      <div class="coreiot-logo"><span class="coreiot-hex">IoT</span> SmartScale</div>
+      <div class="dash-crumb">Auto-Scan Camera &bull; 4-Macro Alarm &bull; Gateway (T08-T15)</div>
+    </div>
+    <div class="toolbar-actions">
+      <span id="nanoBadge" class="nano-pill">AI: Đang kết nối...</span>
+      <div class="unit-switch-wrap" title="Đổi đơn vị hiển thị gam / kilogram">
+        <button id="hdrUnitG" class="unit-btn active" onclick="setWeightUnit('g')">g</button>
+        <button id="hdrUnitKg" class="unit-btn" onclick="setWeightUnit('kg')">kg</button>
+      </div>
+      <button class="tb-btn" style="background:#1c3b2b;border-color:#2ecc71;color:#d1fae5;" onclick="openProfileModal()">&#128100; Hồ sơ (<span id="hdrWeightChip">60 kg</span>)</button>
+      <button id="btnToggleSim" class="tb-btn" onclick="toggleSimDrawer()">&#9878; Giả lập test</button>
+      <button class="tb-btn" onclick="resetDailyProgress()">&#8635; Reset Ngày</button>
+    </div>
+  </div>
+
+  <!-- 3. WORKSPACE -->
+  <div class="workspace">
+    <aside class="sidebar">
+      <div>
+        <ul class="nav-list">
+          <li class="nav-item active" onclick="scrollToSection('topGrid')">&#9638; Tổng quan Dashboard</li>
+          <li class="nav-item" onclick="toggleSimDrawer()">&#128225; Bộ giả lập Test</li>
+          <li class="nav-item" onclick="scrollToSection('aiCard')">&#129302; Trợ lý ảo AI (N01)</li>
+          <li class="nav-item" onclick="scrollToSection('logsCard')">&#128214; Nhật ký Bữa ăn</li>
+          <li class="nav-item" onclick="promptNetworkConfig()">&#9881; Cài đặt Thiết bị</li>
+        </ul>
+
+        <div class="side-info">
+          <div>IP Webserver Local:</div>
+          <div><a id="yoloIpLink" href="http://192.168.1.15" target="_blank">192.168.1.15</a> (T07)</div>
+          <div style="margin-top:8px;">
+            Chế độ Kỷ luật:
+            <span id="discBadge" class="disc-badge disc-on" onclick="toggleDiscipline()">BẬT</span>
+          </div>
+          <div style="margin-top:8px;font-size:0.78rem;color:#9ba5b4;">
+            GPU (N04): <span id="gpuStat">CPU</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="iot-graphic">
+        <svg width="140" height="84" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="45" r="18" fill="#13293d" stroke="#3498db" stroke-width="1.6"/>
+          <text x="70" y="49" text-anchor="middle" fill="#63b3ed" font-size="11" font-weight="bold">IoT</text>
+          <line x1="52" y1="45" x2="22" y2="25" stroke="#2c5282" stroke-width="1.2"/>
+          <line x1="88" y1="45" x2="118" y2="25" stroke="#2c5282" stroke-width="1.2"/>
+          <line x1="52" y1="45" x2="22" y2="68" stroke="#2c5282" stroke-width="1.2"/>
+          <line x1="88" y1="45" x2="118" y2="68" stroke="#2c5282" stroke-width="1.2"/>
+          <circle cx="20" cy="24" r="6" fill="#1f4068" stroke="#63b3ed"/>
+          <circle cx="120" cy="24" r="6" fill="#1f4068" stroke="#63b3ed"/>
+          <circle cx="20" cy="69" r="6" fill="#1f4068" stroke="#63b3ed"/>
+          <circle cx="120" cy="69" r="6" fill="#1f4068" stroke="#63b3ed"/>
+        </svg>
+        <div><span id="coreDot" class="gw-status-dot"></span>CoreIOT Gateway (T15)</div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="topGrid">
+      <!-- BỘ GIẢ LẬP TEST NHANH KHI CHƯA GẮN LOADCELL -->
+      <section id="simDrawer" class="sim-drawer">
+        <div class="sim-top">
+          <h3>&#9889; Bộ Giả Lập Kiểm Thử Nhanh (Khi chưa gắn Loadcell)</h3>
+          <span style="font-size:0.78rem;color:#9ba5b4;">Dùng để test món ăn / kiểm tra vượt ngưỡng 4 Macro</span>
+        </div>
+        <div class="sim-presets">
+          <button class="preset-btn" onclick="simulateWeigh(150, 'com_trang', false)">Quét thử: +150g Cơm trắng</button>
+          <button class="preset-btn" onclick="simulateWeigh(120, 'uc_ga', false)">Quét thử: +120g Ức gà</button>
+          <button class="preset-btn" onclick="simulateWeigh(80, 'bong_cai_xanh', false)">Quét thử: +80g Bông cải xanh</button>
+          <button class="preset-btn warn" onclick="simulateWeigh(350, 'ga_ran', true)">Test Vượt ngưỡng (+350g Gà rán)</button>
+        </div>
+        <div class="sim-custom">
+          <span style="font-size:0.8rem;color:#9ba5b4;">Khối lượng (g):</span>
+          <input type="number" id="simDeltaInput" value="150" min="15" max="2000" style="width:85px;" />
+          <select id="simFoodHint">
+            <option value="">-- Để AI tự nhận diện qua Camera --</option>
+            <option value="com_trang">Cơm trắng</option>
+            <option value="uc_ga">Ức gà áp chảo</option>
+            <option value="bong_cai_xanh">Bông cải xanh</option>
+            <option value="thit_bo_xao">Thịt bò áp chảo</option>
+            <option value="ca_hoi">Cá hồi áp chảo</option>
+            <option value="trung_luoc">Trứng gà luộc</option>
+            <option value="thit_kho_tau">Thịt kho trứng</option>
+            <option value="pho_bo">Phở bò</option>
+            <option value="dau_hu">Đậu hũ sốt cà</option>
+            <option value="chuoi_chin">Chuối chín</option>
+            <option value="ga_ran">Gà rán giòn (Calo/Fat cao)</option>
+          </select>
+          <input type="file" id="uploadFoodImg" accept="image/*" style="max-width:210px;" />
+          <button class="preset-btn" style="background:#1b6ca8;border-color:#4da8ff;" onclick="simulateCustomWeigh()">
+            Quét khung hình này (Chờ nhận)
+          </button>
+        </div>
+      </section>
+
+      <!-- HERO BANNER CẢNH BÁO 4 CHỈ SỐ MACRO -->
+      <section id="thresholdBanner" class="threshold-banner">
+        <div class="tb-left">
+          <div class="tb-dot"></div>
+          <div>
+            <div id="tbTitle" class="tb-title">DINH DƯỠNG AN TOÀN • Đang theo dõi 4 chỉ số Macro</div>
+            <div id="tbSub" class="tb-sub">Mục tiêu: Giảm cân &bull; Đã nạp: 0 / 1.681 kcal</div>
+          </div>
+        </div>
+        <div class="tb-chips">
+          <span id="tbAnomChip" class="tb-chip">ESP32-CAM</span>
+          <span id="tbPctChip" class="tb-chip pct">0% Calo</span>
+        </div>
+      </section>
+
+      <div class="dash-grid">
+        <!-- CARD 1: CAMERA LIVE & AUTO-SCAN -->
+        <div class="card">
+          <div class="card-hdr-row">
+            <div class="card-title">CAMERA LIVE <span>(Tự động nhận diện)</span></div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="tb-btn" style="padding:3px 9px;font-size:0.74rem;" onclick="scanCameraNow()">&#128269; Quét ngay</button>
+              <button id="btnCamLiveMode" class="tb-btn sim-active" style="padding:3px 9px;font-size:0.74rem;" onclick="toggleLocalCamMode()">&#9679; LIVE</button>
+            </div>
+          </div>
+          <div class="cam-frame-wrap">
+            <img id="liveStreamImg" src="/api/camera/stream" alt="ESP32-S3 Live Stream" />
+            <img id="annotatedPlateImg" src="/api/camera/annotated.jpg" alt="Smart Scale AI Vision" style="display:none;" />
+            <video id="webrtcVideo" autoplay playsinline muted></video>
+            <canvas id="webrtcCanvas" width="640" height="480" style="display:none;"></canvas>
+          </div>
+          <div id="scanBanner" class="scan-banner">
+            <span id="scanStatusTxt">Đang chờ đưa món ăn vào trước camera...</span>
+          </div>
+          <div class="cam-footer">
+            <span>Nguồn: <b id="camSourceTxt" style="color:#cbd5e1;">Sẵn sàng</b> &bull; FPS: <b id="camFpsTxt">0</b></span>
+            <span>YOLO: <b id="yoloMsTxt">0</b> ms</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: GỘP CALO + 3 MACRO (CẢNH BÁO KHI 1 TRONG 4 VƯỢT NGƯỠNG) -->
+        <div class="card" id="macroCard">
+          <div class="card-hdr-row">
+            <div class="card-title">DINH DƯỠNG &amp; 4 CHỈ SỐ MACRO</div>
+            <span id="caloStatusPill" class="status-pill">TRONG NGƯỠNG</span>
+          </div>
+
+          <div class="gauge-box">
+            <svg class="gauge-svg" viewBox="0 0 220 155">
+              <path d="M 32 135 A 85 85 0 1 1 188 135" fill="none" stroke="#313640" stroke-width="15" stroke-linecap="round" />
+              <path id="caloArc" d="M 32 135 A 85 85 0 1 1 188 135" fill="none" stroke="#10b981" stroke-width="15" stroke-linecap="round"
+                    stroke-dasharray="395" stroke-dashoffset="395" />
+              <text id="caloCurrentTxt" x="110" y="90" text-anchor="middle" fill="#ffffff" font-size="32" font-weight="800">0</text>
+              <text id="caloGoalTxt" x="110" y="114" text-anchor="middle" fill="#cbd5e1" font-size="14">/ 1.681 kcal</text>
+            </svg>
+            <div id="caloRemainTxt" class="remain-txt">Cần nạp thêm: 1.681 kcal</div>
+            <div class="goal-sub">
+              Mục tiêu: <b id="userGoalTxt">Giảm cân</b> (<span id="userWeightTxt">60</span> kg)
+              <span class="goal-link" onclick="openProfileModal()">&#9998; Sửa</span>
+            </div>
+          </div>
+
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div class="macro-row">
+              <div class="macro-hdr"><span>1. Năng lượng (Calo)</span><b id="kcalBarTxt">0 / 1.681 kcal (0%)</b></div>
+              <div class="progress-track"><div id="kcalBar" class="progress-fill" style="width:0%;background:#10b981;"></div></div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-hdr"><span>2. Đạm (Protein)</span><b id="proTxt">0g / 120g (0%)</b></div>
+              <div class="progress-track"><div id="proBar" class="progress-fill" style="width:0%;background:var(--blue-bar);"></div></div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-hdr"><span>3. Tinh bột (Carbs)</span><b id="carbsTxt">0g / 192g (0%)</b></div>
+              <div class="progress-track"><div id="carbsBar" class="progress-fill" style="width:0%;background:var(--amber-bar);"></div></div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-hdr"><span>4. Chất béo (Fat)</span><b id="fatTxt">0g / 48g (0%)</b></div>
+              <div class="progress-track"><div id="fatBar" class="progress-fill" style="width:0%;background:var(--orange-bar);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: CÂN, NHẬN MÓN ĂN & CHỐT BỮA -->
+        <div class="card">
+          <div class="card-hdr-row">
+            <div class="card-title">CÂN &amp; THỰC ĐƠN ĐĨA</div>
+            <div class="unit-switch-wrap">
+              <button id="cardUnitG" class="unit-btn active" onclick="setWeightUnit('g')">g</button>
+              <button id="cardUnitKg" class="unit-btn" onclick="setWeightUnit('kg')">kg</button>
+            </div>
+          </div>
+
+          <div class="scale-readout">
+            <div class="scale-big" id="scaleDeltaOrCur">0 g</div>
+            <div class="scale-dish">Trạng thái: <span id="activeDishTxt">Đưa món ăn vào camera...</span></div>
+            <div style="font-size:0.77rem;color:#9ba5b4;margin-top:3px;">
+              Tổng thực đơn đĩa: <b id="totalPlateWeight">0 g</b>
+            </div>
+          </div>
+
+          <div class="scale-badges">
+            <span id="hwOnlineBadge" class="badge-online">ONLINE (GATEWAY READY)</span>
+            <span>&#128267; <b id="batPctTxt">88</b>%</span>
+            <span id="tinymlAnomBadge" class="badge-anom" style="display:none;">Khẩu phần cao!</span>
+          </div>
+
+          <div id="pendingBox" class="pending-box">
+            <div id="pendingTitle" class="pb-title">Món đang quét: Chưa có món</div>
+            <div id="pendingMeta" class="pb-meta">Chiếu món ăn vào camera để AI tự nhận diện trước khi nhận</div>
+          </div>
+
+          <button class="action-btn accept" onclick="acceptFood()">+ NHẬN MÓN ĂN VÀO THỰC ĐƠN</button>
+
+          <ul id="currentMenuList" class="menu-list">
+            <li style="color:#7f8c8d;justify-content:center;">Chưa nhận món nào vào thực đơn</li>
+          </ul>
+
+          <button class="action-btn" style="margin-top:auto;" onclick="confirmMeal()">CHỐT BỮA ĂN &amp; TÍNH MACRO</button>
+        </div>
+
+        <!-- CARD 4: TRỢ LÝ ẢO AI TƯ VẤN -->
+        <div class="card ai-card-wide" id="aiCard">
+          <div class="card-title">TRỢ LÝ ẢO AI TƯ VẤN DINH DƯỠNG <span>(GEMINI - N01)</span></div>
+          <div class="ai-wrap">
+            <div class="ai-orb">AI</div>
+            <div class="ai-bubble">
+              <b>LỜI KHUYÊN:</b> <span id="aiAdviceTxt">Đang tải lời khuyên dinh dưỡng...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: BẬT / TẮT LCD 1602 + TỰ ĐỘNG QUÉT -->
+        <div class="card">
+          <div class="card-title">ĐIỀU KHIỂN PHẦN CỨNG <span>(T07)</span></div>
+          <div class="oled-ctrl-list">
+            <div class="switch-row">
+              <span>Bật / tắt màn hình LCD 1602</span>
+              <label class="ios-switch">
+                <input type="checkbox" id="swOledOn" checked onchange="updateOledControl()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <span>Tự động quét camera (Auto-Scan)</span>
+              <label class="ios-switch">
+                <input type="checkbox" id="swAutoScan" checked onchange="updateOledControl()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: NHẬT KÝ BỮA ĂN -->
+        <div class="card logs-card" id="logsCard">
+          <div class="card-title">NHẬT KÝ BỮA ĂN HÔM NAY <span>(Meal Logs)</span></div>
+          <table class="log-table" id="mealLogsTable"></table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL HỒ SƠ CÁ NHÂN -->
+  <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h3>&#128100; Hồ sơ Người dùng &amp; Ngưỡng 4 Chỉ số Macro</h3>
+        <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Tên người dùng</label>
+          <input type="text" id="profName" value="Người dùng mặc định" />
+        </div>
+        <div class="form-field">
+          <label>Cân nặng hiện tại (kg)</label>
+          <input type="number" id="profWeight" value="60" min="25" max="250" step="0.5" oninput="updateProfilePreview()" />
+        </div>
+        <div class="form-field">
+          <label>Chiều cao (cm)</label>
+          <input type="number" id="profHeight" value="168" min="100" max="230" oninput="updateProfilePreview()" />
+        </div>
+        <div class="form-field">
+          <label>Tuổi</label>
+          <input type="number" id="profAge" value="21" min="10" max="100" oninput="updateProfilePreview()" />
+        </div>
+        <div class="form-field">
+          <label>Giới tính</label>
+          <select id="profGender" onchange="updateProfilePreview()">
+            <option value="male">Nam</option>
+            <option value="female">Nữ</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Mức độ vận động</label>
+          <select id="profActivity" onchange="updateProfilePreview()">
+            <option value="sedentary">Ít vận động (x1.2)</option>
+            <option value="light" selected>Nhẹ 1-3 buổi/tuần (x1.375)</option>
+            <option value="moderate">Vừa 3-5 buổi/tuần (x1.55)</option>
+            <option value="active">Năng động 6-7 buổi/tuần (x1.725)</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label>Mục tiêu dinh dưỡng</label>
+          <div class="goal-pills">
+            <button type="button" class="goal-pill active" data-goal="Giảm cân" onclick="selectGoalPill('Giảm cân')">Giảm cân</button>
+            <button type="button" class="goal-pill" data-goal="Giữ cân" onclick="selectGoalPill('Giữ cân')">Giữ cân</button>
+            <button type="button" class="goal-pill" data-goal="Tăng cân" onclick="selectGoalPill('Tăng cân')">Tăng cân</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div style="display:flex;justify-content:space-between;color:#9ba5b4;">
+          <span>BMR: <b id="prevBmr" style="color:#fff;">1570</b> kcal | TDEE: <b id="prevTdee" style="color:#fff;">2159</b> kcal</span>
+          <label style="cursor:pointer;color:#cbd5e1;">
+            <input type="checkbox" id="profAutoCalc" checked onchange="toggleManualMacroInputs()" /> Tự tính
+          </label>
+        </div>
+        <div class="preview-macros">
+          <div><span style="font-size:0.72rem;color:#9ba5b4;">Calo/ngày</span><b id="prevKcal" style="color:#63b3ed;">1709</b></div>
+          <div><span style="font-size:0.72rem;color:#9ba5b4;">Đạm (g)</span><b id="prevPro" style="color:#3498db;">124</b></div>
+          <div><span style="font-size:0.72rem;color:#9ba5b4;">Tinh bột (g)</span><b id="prevCarbs" style="color:#f5a623;">191</b></div>
+          <div><span style="font-size:0.72rem;color:#9ba5b4;">Chất béo (g)</span><b id="prevFat" style="color:#e66414;">50</b></div>
+        </div>
+        <div id="manualMacroBox" class="form-grid" style="display:none;margin-top:10px;">
+          <div class="form-field"><label>Calo tùy chỉnh</label><input type="number" id="manKcal" value="1800" /></div>
+          <div class="form-field"><label>Đạm (g)</label><input type="number" id="manPro" value="120" /></div>
+          <div class="form-field"><label>Tinh bột (g)</label><input type="number" id="manCarbs" value="180" /></div>
+          <div class="form-field"><label>Chất béo (g)</label><input type="number" id="manFat" value="50" /></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="action-btn secondary" style="margin:0;" onclick="closeProfileModal()">Hủy</button>
+        <button class="action-btn" onclick="saveUserProfile()">Lưu &amp; Áp dụng Macro mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const ARC_TOTAL_LEN = 395;
+    let lastImageRefreshState = "";
+    let localCamLiveMode = true;
+    let webrtcStream = null;
+    let selectedProfileGoal = "Giảm cân";
+    let latestStateSnapshot = null;
+    let currentUnit = "g";
+
+    function showToast(msg, isWarn = false) {
+      const t = document.getElementById("toast");
+      t.style.background = isWarn ? "#c0392b" : "#1b6ca8";
+      t.innerText = msg;
+      t.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 3400);
+    }
+
+    function formatDotNumber(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function fmtWeight(grams, unit = currentUnit, signed = false) {
+      const val = Number(grams || 0);
+      const prefix = (signed && val > 0) ? "+" : "";
+      if (unit === "kg") {
+        return `${prefix}${(val / 1000).toFixed(3)} kg`;
+      }
+      return `${prefix}${Math.round(val)} g`;
+    }
+
+    function toggleSimDrawer(forceOpen = null) {
+      const el = document.getElementById("simDrawer");
+      const btn = document.getElementById("btnToggleSim");
+      const willOpen = forceOpen !== null ? forceOpen : !el.classList.contains("open");
+      el.classList.toggle("open", willOpen);
+      btn.classList.toggle("sim-active", willOpen);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleLocalCamMode(forceMode = null) {
+      localCamLiveMode = (forceMode !== null) ? forceMode : !localCamLiveMode;
+      const liveImg = document.getElementById("liveStreamImg");
+      const aiImg = document.getElementById("annotatedPlateImg");
+      const btn = document.getElementById("btnCamLiveMode");
+      if (localCamLiveMode && !webrtcStream) {
+        liveImg.style.display = "block";
+        aiImg.style.display = "none";
+        btn.innerHTML = "&#9679; LIVE";
+        btn.classList.add("sim-active");
+      } else {
+        liveImg.style.display = "none";
+        aiImg.style.display = "block";
+        btn.innerHTML = "ẢNH AI";
+        btn.classList.remove("sim-active");
+      }
+    }
+
+    async function setWeightUnit(unit) {
+      currentUnit = (unit === "kg") ? "kg" : "g";
+      await fetch("/api/unit/set", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ unit: currentUnit })
+      });
+      showToast(`Đã chuyển đơn vị khối lượng sang ${currentUnit.toUpperCase()}`);
+      refreshState(false);
+    }
+
+    async function captureCurrentBrowserFrameBase64() {
+      const fileInput = document.getElementById("uploadFoodImg");
+      if (fileInput.files && fileInput.files[0]) {
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(fileInput.files[0]);
+        });
+      }
+      if (webrtcStream) {
+        const video = document.getElementById("webrtcVideo");
+        const canvas = document.getElementById("webrtcCanvas");
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, 640, 480);
+        return canvas.toDataURL("image/jpeg", 0.88);
+      }
+      return null;
+    }
+
+    async function scanCameraNow() {
+      showToast("Đang quét khung hình camera bằng AI...");
+      const res = await fetch("/api/camera/scan_now", { method: "POST" });
+      const data = await res.json();
+      if (data.has_food && data.item) {
+        showToast(`Đã nhận diện: ${data.item.name} (${fmtWeight(data.item.weight_g)}) — Bấm NHẬN MÓN ĂN để thêm!`);
+      } else {
+        showToast(data.message || "Chưa thấy món ăn trước camera!", true);
+      }
+      refreshState(true);
+    }
+
+    async function acceptFood() {
+      const res = await fetch("/api/meal/accept_food", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      const data = await res.json();
+      if (data.ok && data.item) {
+        showToast(`Đã nhận ${data.item.name} (${fmtWeight(data.item.weight_g)}) vào thực đơn bữa!`);
+        refreshState(true);
+      } else {
+        showToast(data.error || "Chưa phát hiện món ăn trước camera!", true);
+      }
+    }
+
+    async function simulateWeigh(deltaW, foodHint, autoAdd = false) {
+      const imgB64 = await captureCurrentBrowserFrameBase64();
+      const res = await fetch("/api/simulate/weigh", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ delta_w: deltaW, food_hint: foodHint, image_base64: imgB64, auto_add: autoAdd })
+      });
+      const data = await res.json();
+      if (data.ok && data.item) {
+        const msg = autoAdd
+          ? `Đã thêm ${data.item.name} (${fmtWeight(data.item.weight_g)} • ${Math.round(data.item.kcal)} kcal)`
+          : `Đã quét thấy ${data.item.name} (${fmtWeight(data.item.weight_g)}) — Bấm NHẬN MÓN ĂN!`;
+        showToast(msg);
+        refreshState(true);
+      } else {
+        showToast(data.error || "Lỗi quét giả lập", true);
+      }
+    }
+
+    async function simulateCustomWeigh() {
+      const deltaW = parseFloat(document.getElementById("simDeltaInput").value || "150");
+      const hint = document.getElementById("simFoodHint").value || null;
+      await simulateWeigh(deltaW, hint, false);
+      document.getElementById("uploadFoodImg").value = "";
+    }
+
+    async function removeMenuItem(id) {
+      await fetch("/api/meal/remove_item", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id })
+      });
+      refreshState(true);
+    }
+
+    async function confirmMeal() {
+      const res = await fetch("/api/meal/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        showToast(data.error || "Chưa có món ăn nào trong thực đơn!", true);
+        return;
+      }
+      if (data.over_limit) {
+        const list = (data.exceeded_macros || []).join(", ");
+        showToast(`ALARM VƯỢT NGƯỠNG [${list}]! Đã gửi cảnh báo CRITICAL lên CoreIOT!`, true);
+      } else {
+        showToast(`Đã chốt ${data.meal.title} (+${Math.round(data.meal.kcal)} kcal)!`);
+      }
+      refreshState(true);
+    }
+
+    async function resetDailyProgress() {
+      if (!confirm("Đặt lại tiến trình 4 Macro và Nhật ký bữa ăn hôm nay về 0?")) return;
+      await fetch("/api/meal/reset_day", { method: "POST" });
+      showToast("Đã đặt lại ngân sách ngày mới (0 kcal).");
+      refreshState(true);
+    }
+
+    async function updateOledControl() {
+      const body = {
+        oled_on: document.getElementById("swOledOn").checked,
+        auto_scan_enabled: document.getElementById("swAutoScan").checked
+      };
+      await fetch("/api/oled/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      showToast("Đã đồng bộ cấu hình phần cứng & Auto-Scan!");
+    }
+
+    let currentDiscipline = true;
+    async function toggleDiscipline() {
+      currentDiscipline = !currentDiscipline;
+      await fetch("/api/oled/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ discipline_mode: currentDiscipline })
+      });
+      refreshState(false);
+    }
+
+    async function promptNetworkConfig() {
+      const newYoloIp = prompt("Nhập địa chỉ IP Webserver Local của YoloUNO (T07):", document.getElementById("yoloIpLink").innerText);
+      if (newYoloIp === null) return;
+      const curCamUrl = (latestStateSnapshot && latestStateSnapshot.cam_url) ? latestStateSnapshot.cam_url : "http://172.20.10.2/capture";
+      const newCamUrl = prompt("Nhập URL chụp ảnh của ESP32-S3 CAM (/capture):", curCamUrl);
+      await fetch("/api/oled/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ yolouno_ip: newYoloIp, cam_url: newCamUrl || "" })
+      });
+      showToast("Đã cập nhật địa chỉ kết nối phần cứng LAN!");
+      refreshState(false);
+    }
+
+    function openProfileModal() {
+      if (latestStateSnapshot && latestStateSnapshot.user_profile) {
+        const p = latestStateSnapshot.user_profile;
+        document.getElementById("profName").value = p.name || "Người dùng mặc định";
+        document.getElementById("profWeight").value = p.weight_kg || 60;
+        document.getElementById("profHeight").value = p.height_cm || 168;
+        document.getElementById("profAge").value = p.age || 21;
+        document.getElementById("profGender").value = p.gender || "male";
+        document.getElementById("profActivity").value = p.activity || "light";
+        document.getElementById("profAutoCalc").checked = p.auto_calc !== false;
+        selectGoalPill(p.goal || latestStateSnapshot.user_goal || "Giảm cân");
+        if (latestStateSnapshot.goals) {
+          document.getElementById("manKcal").value = Math.round(latestStateSnapshot.goals.kcal);
+          document.getElementById("manPro").value = Math.round(latestStateSnapshot.goals.protein_g);
+          document.getElementById("manCarbs").value = Math.round(latestStateSnapshot.goals.carbs_g);
+          document.getElementById("manFat").value = Math.round(latestStateSnapshot.goals.fat_g);
+        }
+        toggleManualMacroInputs();
+      }
+      updateProfilePreview();
+      document.getElementById("profileModal").classList.add("open");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("open");
+    }
+
+    function selectGoalPill(goal) {
+      selectedProfileGoal = goal;
+      document.querySelectorAll(".goal-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-goal") === goal);
+      });
+      updateProfilePreview();
+    }
+
+    function toggleManualMacroInputs() {
+      const auto = document.getElementById("profAutoCalc").checked;
+      document.getElementById("manualMacroBox").style.display = auto ? "none" : "grid";
+    }
+
+    function updateProfilePreview() {
+      const w = Math.max(25, Math.min(250, parseFloat(document.getElementById("profWeight").value || "60")));
+      const h = Math.max(100, Math.min(230, parseFloat(document.getElementById("profHeight").value || "168")));
+      const age = Math.max(10, Math.min(100, parseInt(document.getElementById("profAge").value || "21", 10)));
+      const gender = document.getElementById("profGender").value;
+      const actMap = { sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725 };
+      const act = actMap[document.getElementById("profActivity").value] || 1.375;
+
+      const bmr = 10 * w + 6.25 * h - 5 * age + (gender === "male" ? 5 : -161);
+      const tdee = bmr * act;
+      let kcal, pro, fat;
+      if (selectedProfileGoal === "Giảm cân") {
+        kcal = Math.max(1200, tdee - 450); pro = w * 2.0; fat = w * 0.8;
+      } else if (selectedProfileGoal === "Tăng cân") {
+        kcal = tdee + 350; pro = w * 2.0; fat = w * 1.0;
+      } else {
+        kcal = tdee; pro = w * 1.6; fat = w * 0.9;
+      }
+      kcal = Math.round(kcal); pro = Math.round(pro); fat = Math.round(fat);
+      const carbs = Math.round(Math.max(50, (kcal - pro * 4 - fat * 9) / 4));
+
+      document.getElementById("prevBmr").innerText = Math.round(bmr);
+      document.getElementById("prevTdee").innerText = Math.round(tdee);
+      document.getElementById("prevKcal").innerText = kcal;
+      document.getElementById("prevPro").innerText = pro;
+      document.getElementById("prevCarbs").innerText = carbs;
+      document.getElementById("prevFat").innerText = fat;
+    }
+
+    async function saveUserProfile() {
+      const autoCalc = document.getElementById("profAutoCalc").checked;
+      const payload = {
+        name: document.getElementById("profName").value,
+        weight_kg: parseFloat(document.getElementById("profWeight").value || "60"),
+        height_cm: parseFloat(document.getElementById("profHeight").value || "168"),
+        age: parseInt(document.getElementById("profAge").value || "21", 10),
+        gender: document.getElementById("profGender").value,
+        activity: document.getElementById("profActivity").value,
+        goal: selectedProfileGoal,
+        auto_calc: autoCalc,
+        custom_goals: autoCalc ? null : {
+          kcal: parseFloat(document.getElementById("manKcal").value || "1800"),
+          protein_g: parseFloat(document.getElementById("manPro").value || "120"),
+          carbs_g: parseFloat(document.getElementById("manCarbs").value || "180"),
+          fat_g: parseFloat(document.getElementById("manFat").value || "50")
+        }
+      };
+      const res = await fetch("/api/user/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        closeProfileModal();
+        showToast(`Đã cập nhật chỉ tiêu: ${Math.round(data.goals.kcal)} kcal (${selectedProfileGoal})`);
+        refreshState(false);
+      }
+    }
+
+    function applyMacroRow(val, goal, txtId, barId, unitLabel) {
+      const pct = Math.round((val / Math.max(1, goal)) * 100);
+      const isOver = val > goal;
+      const isWarn = !isOver && pct >= 85;
+      const txtEl = document.getElementById(txtId);
+      const barEl = document.getElementById(barId);
+      const vStr = unitLabel === "kcal" ? formatDotNumber(val) : Math.round(val);
+      const gStr = unitLabel === "kcal" ? formatDotNumber(goal) : Math.round(goal);
+      txtEl.innerText = `${vStr}${unitLabel === "kcal" ? " " : ""}${unitLabel} / ${gStr}${unitLabel === "kcal" ? " " : ""}${unitLabel} (${pct}%)`;
+      txtEl.className = isOver ? "over" : (isWarn ? "warn" : "");
+      barEl.style.width = Math.min(100, pct) + "%";
+      barEl.classList.toggle("over", isOver);
+      barEl.classList.toggle("warn", isWarn);
+      return { isOver, isWarn, pct };
+    }
+
+    function renderDashboardState(s, forceImgReload = false) {
+      latestStateSnapshot = s;
+      currentUnit = (s.weight_unit === "kg") ? "kg" : "g";
+
+      // Đồng bộ nút chọn đơn vị g / kg
+      document.getElementById("hdrUnitG").classList.toggle("active", currentUnit === "g");
+      document.getElementById("hdrUnitKg").classList.toggle("active", currentUnit === "kg");
+      document.getElementById("cardUnitG").classList.toggle("active", currentUnit === "g");
+      document.getElementById("cardUnitKg").classList.toggle("active", currentUnit === "kg");
+
+      const wKg = s.user_profile ? s.user_profile.weight_kg : 60;
+      document.getElementById("hdrWeightChip").innerText = `${wKg} kg`;
+      document.getElementById("userWeightTxt").innerText = wKg;
+      const ipLink = document.getElementById("yoloIpLink");
+      ipLink.innerText = s.yolouno_ip;
+      ipLink.href = "http://" + s.yolouno_ip;
+
+      currentDiscipline = s.discipline_mode;
+      const discEl = document.getElementById("discBadge");
+      discEl.innerText = s.discipline_mode ? "BẬT" : "TẮT";
+      discEl.className = "disc-badge " + (s.discipline_mode ? "disc-on" : "disc-off");
+
+      document.getElementById("gpuStat").innerText = s.gpu_name;
+      document.getElementById("nanoBadge").innerText = "AI: " + s.ai_provider;
+      document.getElementById("coreDot").style.background = s.coreiot_connected ? "#2ecc71" : "#f39c12";
+
+      // Camera & Auto-scan banner
+      document.getElementById("camSourceTxt").innerText = s.cam_source_used;
+      document.getElementById("camFpsTxt").innerText = (s.cam_fps !== undefined && s.cam_fps !== null) ? s.cam_fps : 0;
+      document.getElementById("yoloMsTxt").innerText = s.yolo_inference_ms;
+      const sig = `${s.current_meal_items.length}_${s.delta_weight_g}_${s.active_food_name}`;
+      if (forceImgReload || sig !== lastImageRefreshState) {
+        lastImageRefreshState = sig;
+        document.getElementById("annotatedPlateImg").src = "/api/camera/annotated.jpg?t=" + Date.now();
+      }
+
+      const pending = s.latest_detected_item && !s.latest_detected_item.added_to_menu ? s.latest_detected_item : null;
+      const scanBanner = document.getElementById("scanBanner");
+      const pendingBox = document.getElementById("pendingBox");
+      if (pending) {
+        scanBanner.className = "scan-banner detected";
+        document.getElementById("scanStatusTxt").innerText = `Tự nhận diện: ${pending.name} (${fmtWeight(pending.weight_g)} • ${Math.round(pending.kcal)} kcal)`;
+        pendingBox.className = "pending-box ready";
+        document.getElementById("pendingTitle").innerText = `Đang quét: ${pending.name} (${fmtWeight(pending.weight_g)})`;
+        document.getElementById("pendingMeta").innerText = `${Math.round(pending.kcal)} kcal | P:${pending.protein_g}g C:${pending.carbs_g}g F:${pending.fat_g}g — Bấm NHẬN MÓN ĂN!`;
+      } else {
+        scanBanner.className = "scan-banner";
+        document.getElementById("scanStatusTxt").innerText = s.scan_status || "Đang chờ đưa món ăn vào trước camera...";
+        pendingBox.className = "pending-box";
+        document.getElementById("pendingTitle").innerText = "Món đang quét: Chưa phát hiện món mới";
+        document.getElementById("pendingMeta").innerText = s.scan_status || "Chiếu món ăn vào camera để AI tự nhận diện trước khi nhận";
+      }
+
+      // Merged 4-Macro Card & Global Alert Theme
+      const curKcal = s.daily_totals.kcal || 0, goalKcal = s.goals.kcal || 1800;
+      const pCur = s.daily_totals.protein_g || 0, pGoal = s.goals.protein_g || 120;
+      const cCur = s.daily_totals.carbs_g || 0, cGoal = s.goals.carbs_g || 190;
+      const fCur = s.daily_totals.fat_g || 0, fGoal = s.goals.fat_g || 50;
+
+      const rKcal = applyMacroRow(curKcal, goalKcal, "kcalBarTxt", "kcalBar", "kcal");
+      const rPro  = applyMacroRow(pCur, pGoal, "proTxt", "proBar", "g");
+      const rCarb = applyMacroRow(cCur, cGoal, "carbsTxt", "carbsBar", "g");
+      const rFat  = applyMacroRow(fCur, fGoal, "fatTxt", "fatBar", "g");
+
+      const exceeded = [];
+      const warned = [];
+      if (rKcal.isOver) exceeded.push("Calo"); else if (rKcal.isWarn) warned.push("Calo");
+      if (rPro.isOver)  exceeded.push("Đạm");  else if (rPro.isWarn)  warned.push("Đạm");
+      if (rCarb.isOver) exceeded.push("Tinh bột"); else if (rCarb.isWarn) warned.push("Tinh bột");
+      if (rFat.isOver)  exceeded.push("Chất béo"); else if (rFat.isWarn) warned.push("Chất béo");
+
+      const anyOver = exceeded.length > 0;
+      const anyWarn = !anyOver && warned.length > 0;
+
+      document.body.classList.remove("calo-ok", "calo-warn", "calo-over");
+      document.body.classList.add(anyOver ? "calo-over" : (anyWarn ? "calo-warn" : "calo-ok"));
+
+      const pctNorm = Math.min(1.0, Math.max(0.0, curKcal / Math.max(1, goalKcal)));
+      const arc = document.getElementById("caloArc");
+      arc.style.strokeDashoffset = (ARC_TOTAL_LEN * (1.0 - pctNorm)).toFixed(1);
+      arc.setAttribute("stroke", anyOver ? "#ef4444" : (anyWarn ? "#f59e0b" : "#10b981"));
+
+      const curTxtEl = document.getElementById("caloCurrentTxt");
+      curTxtEl.textContent = formatDotNumber(curKcal);
+      curTxtEl.setAttribute("fill", anyOver ? "#ff7675" : (anyWarn ? "#fbbf24" : "#ffffff"));
+      document.getElementById("caloGoalTxt").textContent = `/ ${formatDotNumber(goalKcal)} kcal`;
+
+      const pillEl = document.getElementById("caloStatusPill");
+      const remEl = document.getElementById("caloRemainTxt");
+      const diff = goalKcal - curKcal;
+      if (anyOver) {
+        pillEl.innerText = "ALARM VƯỢT NGƯỠNG";
+        remEl.className = "remain-txt over";
+        remEl.style.color = "";
+        remEl.innerText = `VƯỢT NGƯỠNG: ${exceeded.join(", ")}!`;
+        document.getElementById("tbTitle").innerText = `CẢNH BÁO ALARM VƯỢT NGƯỠNG (${exceeded.join(", ")})!`;
+      } else if (anyWarn) {
+        pillEl.innerText = "CẬN NGƯỠNG";
+        remEl.className = "remain-txt";
+        remEl.style.color = "#fbbf24";
+        remEl.innerText = `Cận ngưỡng: ${warned.join(", ")}`;
+        document.getElementById("tbTitle").innerText = `CẬN NGƯỠNG MỤC TIÊU: ${warned.join(", ")}`;
+      } else {
+        pillEl.innerText = "TRONG NGƯỠNG";
+        remEl.className = "remain-txt";
+        remEl.style.color = "#34d399";
+        remEl.innerText = `Cần nạp thêm: ${formatDotNumber(diff)} kcal`;
+        document.getElementById("tbTitle").innerText = `DINH DƯỠNG AN TOÀN • Còn lại ${formatDotNumber(diff)} kcal`;
+      }
+      document.getElementById("tbSub").innerText = `Mục tiêu: ${s.user_goal} (${wKg} kg) • Đã nạp: ${formatDotNumber(curKcal)} / ${formatDotNumber(goalKcal)} kcal`;
+      document.getElementById("tbPctChip").innerText = `${rKcal.pct}% Calo`;
+      document.getElementById("tbAnomChip").innerText = s.is_anomaly ? `Khẩu phần cao (${s.anomaly_score})` : (s.cam_online ? "ESP32-CAM Online" : "ESP32-CAM Offline");
+      document.getElementById("userGoalTxt").innerText = s.user_goal;
+
+      // Scale & Menu
+      const displayWeight = s.delta_weight_g > 0 ? s.delta_weight_g : s.current_weight_g;
+      document.getElementById("scaleDeltaOrCur").innerText = fmtWeight(displayWeight);
+      document.getElementById("totalPlateWeight").innerText = fmtWeight(s.current_weight_g);
+      document.getElementById("activeDishTxt").innerText = s.active_food_name;
+      document.getElementById("batPctTxt").innerText = s.battery_pct;
+
+      const hwBadge = document.getElementById("hwOnlineBadge");
+      hwBadge.innerText = (s.yolouno_online || s.cam_online) ? "ONLINE (ESP32 NODE)" : "ONLINE (GATEWAY READY)";
+      document.getElementById("tinymlAnomBadge").style.display = s.is_anomaly ? "inline-block" : "none";
+
+      const ul = document.getElementById("currentMenuList");
+      if (!s.current_meal_items || s.current_meal_items.length === 0) {
+        ul.innerHTML = `<li style="color:#7f8c8d;justify-content:center;">Chưa nhận món nào vào thực đơn</li>`;
+      } else {
+        ul.innerHTML = s.current_meal_items.map(it =>
+          `<li>
+             <span>&bull; ${it.name} (${fmtWeight(it.weight_g)}) <small style="color:#9ba5b4">- ${Math.round(it.kcal)} kcal</small></span>
+             <span class="rm" title="Xóa món" onclick="removeMenuItem(${it.id})">&times;</span>
+           </li>`
+        ).join("");
+      }
+
+      // AI & Hardware Switches
+      document.getElementById("aiAdviceTxt").innerText = s.ai_advice;
+      document.getElementById("swOledOn").checked = !!s.oled_on;
+      document.getElementById("swAutoScan").checked = s.auto_scan_enabled !== false;
+
+      // Meal Logs
+      const tbl = document.getElementById("mealLogsTable");
+      if (!s.meal_logs || s.meal_logs.length === 0) {
+        tbl.innerHTML = `<tr><td style="color:#7f8c8d;">Chưa có bữa ăn nào được xác nhận hôm nay.</td></tr>`;
+      } else {
+        tbl.innerHTML = s.meal_logs.map(m =>
+          `<tr>
+             <td>${m.time} - ${m.title}</td>
+             <td class="num">${fmtWeight(m.weight_g)}</td>
+             <td class="num">${Math.round(m.kcal)} kcal</td>
+           </tr>`
+        ).join("");
+      }
+    }
+
+    async function refreshState(forceImg = false) {
+      try {
+        const res = await fetch("/api/state");
+        const data = await res.json();
+        renderDashboardState(data, forceImg);
+      } catch (_) {}
+    }
+
+    refreshState(true);
+    setInterval(() => {
+      if (!document.hidden) refreshState(false);
+    }, 2500);
+  </script>
+</body>
+</html>

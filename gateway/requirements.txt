@@ -1,0 +1,19 @@
+# =============================================================================
+# Smart Nutrition Scale - Python IoT Gateway Dependencies
+# Install: pip install -r gateway/requirements.txt
+# =============================================================================
+
+flask>=3.0.0
+flask-cors>=4.0.0
+paho-mqtt>=1.6.1
+python-dotenv>=1.0.1
+requests>=2.31.0
+numpy>=1.26.0
+opencv-python>=4.9.0.80
+Pillow>=10.3.0
+ultralytics>=8.3.0
+torch>=2.2.0
+google-genai>=1.0.0
+
+# Optional: USB Serial Bridge cho node YoloUNO (bat khi dat YOLOUNO_SERIAL_PORT)
+# pyserial>=3.5
