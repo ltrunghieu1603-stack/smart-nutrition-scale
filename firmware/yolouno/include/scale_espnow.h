@@ -19,7 +19,7 @@ typedef struct __attribute__((packed)) {
     uint8_t  confidence;   // Do tin cay 0 - 100 (%)
 } espnow_food_msg_t;
 
-// Khoi tao NVS + Wi-Fi STA (tu dong dong bo kenh Router) + ESP-NOW Receiver + Task xu ly
+// Khoi tao ESP-NOW Receiver (yeu cau da goi wifi_manager_init() truoc do)
 esp_err_t scale_espnow_init(void);
 
 bool     scale_espnow_is_ready(void);

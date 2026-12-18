@@ -142,7 +142,7 @@ void scale_task(void *pvParameters)
     global_set_state(SCALE_STATE_INIT);
 
     while (!scale_auto_detect(SCALE_PIN_A, SCALE_PIN_B)) {
-        ESP_LOGE(TAG, "Khong tim thay HX711! Kiem tra day tai D4 - D3.");
+        ESP_LOGE(TAG, "Khong tim thay can!");
         global_set_state(SCALE_STATE_NO_SENSOR);
         vTaskDelay(pdMS_TO_TICKS(2000));
     }

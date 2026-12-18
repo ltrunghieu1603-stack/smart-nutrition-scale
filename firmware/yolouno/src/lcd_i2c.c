@@ -184,12 +184,18 @@ void lcd_show_nutrition(const nutrition_result_t *nutri, bool has_food, uint8_t 
     if (weight_int < 0) {
         weight_int = 0;
     }
+    bool is_kg = global_is_unit_kg();
+    float weight_kg = (nutri->weight_g > 0.0f) ? (nutri->weight_g / 1000.0f) : 0.0f;
 
     char line0[40];
     char line1[40];
 
     if (!has_food) {
-        snprintf(line0, sizeof(line0), "KL: %d g", weight_int);
+        if (is_kg) {
+            snprintf(line0, sizeof(line0), "KL: %.3f kg", weight_kg);
+        } else {
+            snprintf(line0, sizeof(line0), "KL: %d g", weight_int);
+        }
         snprintf(line1, sizeof(line1), "Chua dat mon...");
         lcd_print_line(0, line0);
         lcd_print_line(1, line1);
@@ -201,12 +207,20 @@ void lcd_show_nutrition(const nutrition_result_t *nutri, bool has_food, uint8_t 
     int c    = (int)lroundf(nutri->carbs);
     int f    = (int)lroundf(nutri->fat);
 
-    int n0 = snprintf(line0, sizeof(line0), "KL: %d g | %d calo", weight_int, calo);
-    if (n0 > 16) {
-        n0 = snprintf(line0, sizeof(line0), "KL:%dg|%dcalo", weight_int, calo);
-    }
-    if (n0 > 16) {
-        snprintf(line0, sizeof(line0), "KL:%dg|%dcal", weight_int, calo);
+    int n0;
+    if (is_kg) {
+        n0 = snprintf(line0, sizeof(line0), "KL:%.2fkg|%dcalo", weight_kg, calo);
+        if (n0 > 16) {
+            snprintf(line0, sizeof(line0), "KL:%.2fkg|%dcal", weight_kg, calo);
+        }
+    } else {
+        n0 = snprintf(line0, sizeof(line0), "KL: %d g | %d calo", weight_int, calo);
+        if (n0 > 16) {
+            n0 = snprintf(line0, sizeof(line0), "KL:%dg|%dcalo", weight_int, calo);
+        }
+        if (n0 > 16) {
+            snprintf(line0, sizeof(line0), "KL:%dg|%dcal", weight_int, calo);
+        }
     }
 
     if (page == 0) {

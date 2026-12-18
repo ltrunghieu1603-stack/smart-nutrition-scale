@@ -1,0 +1,3 @@
+## ESP-IDF 6.x da tach MQTT ra khoi core -> lay tu Component Registry
+dependencies:
+  espressif/mqtt: "*"
