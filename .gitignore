@@ -1,0 +1,27 @@
+# Environment secrets (keep .env.example)
+.env
+**/.env
+
+# Pretrained YOLO model weights (auto-downloaded by Ultralytics)
+*.pt
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime local data
+gateway/data/meal_history.json
+
+# PlatformIO / CMake build artifacts
+.pio/
+.cache/
+
+# Local IDE configuration
+/.vscode/
+**/.vscode/settings.json
+**/.vscode/c_cpp_properties.json
+**/.vscode/launch.json
+**/.vscode/ipch
