@@ -339,28 +339,26 @@ static esp_err_t handle_cam_root(httpd_req_t *req) {
         "<p id=\"msg\" style=\"color:#2ecc71\"></p>"
         "</div>"
         "<script>"
-        "let liveOn=true,useMjpeg=true,liveTimer=null,snapUrl=null;"
+        "let liveOn=true,liveTimer=null,snapUrl=null;"
         "const liveImg=document.getElementById('liveImg');"
         "const liveStat=document.getElementById('liveStat');"
-        "const mjpegUrl=window.location.protocol+'//'+window.location.hostname+':81/stream';"
         "function startLive(){"
         "if(!liveOn)return;"
-        "if(useMjpeg){liveStat.innerText='Live MJPEG 640x480 (Port 81)...';liveImg.src=mjpegUrl+'?t='+Date.now();}"
-        "else{liveImg.src='/capture?live=1&preview=1&t='+Date.now();}"
+        "liveImg.src='/capture?live=1&preview=1&t='+Date.now();"
         "}"
         "liveImg.onload=function(){"
-        "if(useMjpeg){liveStat.innerText='Live Stream 640x480 (MJPEG)';}"
-        "else{liveStat.innerText='Live 640x480 ('+new Date().toLocaleTimeString()+')';if(liveOn){clearTimeout(liveTimer);liveTimer=setTimeout(startLive,0);}}"
+        "liveStat.innerText='Live 640x480 ('+new Date().toLocaleTimeString()+')';"
+        "if(liveOn){clearTimeout(liveTimer);liveTimer=setTimeout(startLive,80);}"
         "};"
         "liveImg.onerror=function(){"
         "if(!liveOn)return;"
-        "if(useMjpeg){useMjpeg=false;clearTimeout(liveTimer);liveTimer=setTimeout(startLive,150);}"
-        "else{clearTimeout(liveTimer);liveTimer=setTimeout(startLive,800);}"
+        "liveStat.innerText='Đang kết nối lại Camera...';"
+        "clearTimeout(liveTimer);liveTimer=setTimeout(startLive,500);"
         "};"
         "function toggleLive(){"
         "liveOn=!liveOn;"
         "document.getElementById('btnLive').innerText=liveOn?'Tạm dừng Live':'Bật lại Live';"
-        "if(liveOn){useMjpeg=true;startLive();}else{clearTimeout(liveTimer);liveImg.removeAttribute('src');liveStat.innerText='Đã tạm dừng Live';}"
+        "if(liveOn){startLive();}else{clearTimeout(liveTimer);liveImg.removeAttribute('src');liveStat.innerText='Đã tạm dừng Live';}"
         "}"
         "async function detectAndCapture(){"
         "const st=document.getElementById('snapStat');"
@@ -496,7 +494,7 @@ static esp_err_t handle_stream(httpd_req_t *req) {
         res = httpd_resp_send_chunk(req, pkt_start, (ssize_t)(hlen + frame_len + 2));
         if (res != ESP_OK) break;
 
-        vTaskDelay(1);
+        vTaskDelay(pdMS_TO_TICKS(15));
     }
 
     return res;
