@@ -1,0 +1,365 @@
+{
+  "ruleChain": {
+    "name": "SmartScale Macro & Calorie RuleChain",
+    "type": "CORE",
+    "firstRuleNodeId": null,
+    "root": false,
+    "debugMode": true,
+    "configuration": null,
+    "additionalInfo": {
+      "description": "RuleChain BTL IoT HK261 - DH Bach Khoa TP.HCM: Tu dong cong don 4 chi so Macro (Calo, Dam, Tinh bot, Chat beo) va bat Alarm CRITICAL khi bat ky 1 trong 4 chi so vuot nguong (T12, T13)."
+    }
+  },
+  "metadata": {
+    "version": 2,
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.profile.TbDeviceProfileNode",
+        "name": "SmartScale Device Profile",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "persistAlarmRulesState": false,
+          "fetchAlarmRulesStateOnStart": false
+        },
+        "additionalInfo": {
+          "description": "Xử lý trạng thái theo Device Profile của thiết bị SmartScale",
+          "layoutX": 180,
+          "layoutY": 160
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode",
+        "name": "Message Type Switch",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "version": 0
+        },
+        "additionalInfo": {
+          "description": "Phân luồng bản tin: Post telemetry, Post attributes, RPC Request",
+          "layoutX": 420,
+          "layoutY": 160
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Save Client Attributes",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 3,
+        "configuration": {
+          "scope": "CLIENT_SCOPE",
+          "notifyDevice": false,
+          "updateAttributesOnlyOnValueChange": false,
+          "sendAttributesUpdatedNotification": false,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "description": "Lưu thuộc tính Client từ Gateway gửi lên (IP Webserver Local T07, đơn vị cân, chỉ tiêu 4 macro)",
+          "layoutX": 700,
+          "layoutY": 60
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.rpc.TbSendRPCRequestNode",
+        "name": "RPC Call to Gateway",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1796933882651
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "timeoutInSeconds": 30
+        },
+        "additionalInfo": {
+          "description": "Chuyển tiếp lệnh điều khiển RPC từ Dashboard CoreIOT xuống IoT Gateway (Nhận món, Chốt bữa, Đổi g/kg, LCD 1602)",
+          "layoutX": 700,
+          "layoutY": 320
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save Raw Telemetry",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "defaultTTL": 0,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "description": "Lưu toàn bộ dữ liệu Telemetry thời gian thực từ YoloUNO_Scale và ESP32S3_Cam",
+          "layoutX": 700,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Filter Meal Confirmed",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1796933882651
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return msg.event_type === 'MEAL_CONFIRMED' || msg.meal_confirmed === true || msg.event_type === 'RESET_DAILY_TOTAL' || msg.event_type === 'PROFILE_UPDATED';",
+          "tbelScript": "return msg.event_type == 'MEAL_CONFIRMED' || msg.meal_confirmed == true || msg.event_type == 'RESET_DAILY_TOTAL' || msg.event_type == 'PROFILE_UPDATED';"
+        },
+        "additionalInfo": {
+          "description": "Lọc sự kiện chốt bữa ăn hoặc Reset ngày mới",
+          "layoutX": 960,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Fetch Server Daily Macros",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1796933882651
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": false,
+          "clientAttributeNames": [
+            "daily_calorie_goal",
+            "daily_protein_goal",
+            "daily_carbs_goal",
+            "daily_fat_goal",
+            "user_goal"
+          ],
+          "sharedAttributeNames": [],
+          "serverAttributeNames": [
+            "daily_kcal_server",
+            "daily_protein_server",
+            "daily_carbs_server",
+            "daily_fat_server",
+            "daily_date_server"
+          ],
+          "latestTsKeyNames": [],
+          "fetchTo": "METADATA"
+        },
+        "additionalInfo": {
+          "description": "Đọc chỉ tiêu 4 macro và trạng thái tích lũy Server Attributes xuyên suốt trong ngày",
+          "layoutX": 1220,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Accumulate Daily 4 Macros & Check Limits",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1796933882651
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var vnNow = new Date(Date.now() + 7 * 3600 * 1000);\nvar todayStr = vnNow.toISOString().substring(0, 10);\n\nvar savedDate = metadata.ss_daily_date_server || '';\nvar sameDay = (savedDate === todayStr);\nvar prevKcal = (sameDay && metadata.ss_daily_kcal_server) ? Number(metadata.ss_daily_kcal_server) : 0;\nvar prevPro  = (sameDay && metadata.ss_daily_protein_server) ? Number(metadata.ss_daily_protein_server) : 0;\nvar prevCarb = (sameDay && metadata.ss_daily_carbs_server) ? Number(metadata.ss_daily_carbs_server) : 0;\nvar prevFat  = (sameDay && metadata.ss_daily_fat_server) ? Number(metadata.ss_daily_fat_server) : 0;\n\nvar goalKcal = Number(msg.daily_calorie_goal || metadata.cs_daily_calorie_goal || 1800);\nvar goalPro  = Number(msg.daily_protein_goal || metadata.cs_daily_protein_goal || 120);\nvar goalCarb = Number(msg.daily_carbs_goal   || metadata.cs_daily_carbs_goal   || 190);\nvar goalFat  = Number(msg.daily_fat_goal     || metadata.cs_daily_fat_goal     || 50);\n\nvar newKcal = prevKcal, newPro = prevPro, newCarb = prevCarb, newFat = prevFat;\nif (msg.event_type === 'RESET_DAILY_TOTAL') {\n    newKcal = 0; newPro = 0; newCarb = 0; newFat = 0;\n} else if (msg.event_type === 'MEAL_CONFIRMED' || msg.meal_confirmed === true) {\n    if (typeof msg.daily_kcal_local !== 'undefined') {\n        newKcal = Number(msg.daily_kcal_local);\n        newPro  = Number(msg.daily_protein_g || 0);\n        newCarb = Number(msg.daily_carbs_g || 0);\n        newFat  = Number(msg.daily_fat_g || 0);\n    } else {\n        newKcal = Math.round((prevKcal + Number(msg.meal_kcal || 0)) * 10) / 10;\n        newPro  = Math.round((prevPro  + Number(msg.meal_protein_g || 0)) * 10) / 10;\n        newCarb = Math.round((prevCarb + Number(msg.meal_carbs_g || 0)) * 10) / 10;\n        newFat  = Math.round((prevFat  + Number(msg.meal_fat_g || 0)) * 10) / 10;\n    }\n}\n\nvar overKcal = newKcal > goalKcal;\nvar overPro  = newPro  > goalPro;\nvar overCarb = newCarb > goalCarb;\nvar overFat  = newFat  > goalFat;\n\nvar exceeded = [];\nif (overKcal) exceeded.push('Calo');\nif (overPro)  exceeded.push('Đạm');\nif (overCarb) exceeded.push('Tinh bột');\nif (overFat)  exceeded.push('Chất béo');\n\nmsg.daily_kcal_server     = newKcal;\nmsg.daily_protein_server  = newPro;\nmsg.daily_carbs_server    = newCarb;\nmsg.daily_fat_server      = newFat;\nmsg.daily_date_server     = todayStr;\nmsg.remaining_kcal_server = Math.round((goalKcal - newKcal) * 10) / 10;\nmsg.exceeded_kcal         = overKcal ? Math.round((newKcal - goalKcal) * 10) / 10 : 0;\nmsg.over_calorie_limit    = overKcal;\nmsg.over_protein_limit    = overPro;\nmsg.over_carbs_limit      = overCarb;\nmsg.over_fat_limit        = overFat;\nmsg.over_macro_limit      = (exceeded.length > 0);\nmsg.exceeded_macros       = exceeded.join(', ');\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "T12: Cộng dồn 4 chỉ số (Calo, Đạm, Tinh bột, Chất béo) và kiểm tra vượt ngưỡng từng chỉ số",
+          "layoutX": 1500,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Save Server Daily State",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 3,
+        "configuration": {
+          "scope": "SERVER_SCOPE",
+          "notifyDevice": false,
+          "updateAttributesOnlyOnValueChange": false,
+          "sendAttributesUpdatedNotification": false,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "description": "Lưu trạng thái tích lũy 4 Macro vào Server Attributes của thiết bị",
+          "layoutX": 1780,
+          "layoutY": 90
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save Accumulated Timeseries",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "defaultTTL": 0,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "description": "Lưu chỉ số tích lũy 4 Macro thành Timeseries phục vụ Dashboard CoreIOT",
+          "layoutX": 1780,
+          "layoutY": 240
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Is Any of 4 Macros Over Goal?",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1796933882651
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return msg.over_macro_limit === true || msg.over_calorie_limit === true;",
+          "tbelScript": "return msg.over_macro_limit == true || msg.over_calorie_limit == true;"
+        },
+        "additionalInfo": {
+          "description": "Kiểm tra điều kiện BẤT KỲ 1 TRONG 4 chỉ số (Calo, Đạm, Tinh bột, Chất béo) có vượt mục tiêu không",
+          "layoutX": 2040,
+          "layoutY": 240
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Clear Over Macro Alarm",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmDetailsBuildJs": "return { cleared_at_kcal: msg.daily_kcal_server };",
+          "alarmDetailsBuildTbel": "return { cleared_at_kcal: msg.daily_kcal_server };",
+          "alarmType": "OVER_MACRO_LIMIT"
+        },
+        "additionalInfo": {
+          "description": "Xóa cảnh báo khi tất cả 4 chỉ số Macro nằm trong ngưỡng mục tiêu",
+          "layoutX": 2310,
+          "layoutY": 340
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Create Over Macro Alarm",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1796933882651
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmDetailsBuildJs": "var details = {\n    exceeded_macros: msg.exceeded_macros || 'Calo',\n    daily_kcal: msg.daily_kcal_server,\n    goal_kcal: msg.daily_calorie_goal || 1800,\n    daily_protein: msg.daily_protein_server,\n    goal_protein: msg.daily_protein_goal || 120,\n    daily_carbs: msg.daily_carbs_server,\n    goal_carbs: msg.daily_carbs_goal || 190,\n    daily_fat: msg.daily_fat_server,\n    goal_fat: msg.daily_fat_goal || 50,\n    meal_title: msg.meal_title || '',\n    note: 'Cảnh báo vượt ngưỡng mục tiêu ở: ' + (msg.exceeded_macros || 'Calo')\n};\nreturn details;",
+          "alarmDetailsBuildTbel": "return { exceeded_macros: msg.exceeded_macros };",
+          "severity": "CRITICAL",
+          "propagate": true,
+          "useMessageAlarmData": false,
+          "alarmType": "OVER_MACRO_LIMIT"
+        },
+        "additionalInfo": {
+          "description": "T13: Tạo cảnh báo mức CRITICAL trên CoreIOT khi 1 trong 4 chỉ số Macro vượt ngưỡng",
+          "layoutX": 2310,
+          "layoutY": 160
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "type": "Post attributes"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 3,
+        "type": "RPC Request to Device"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 4,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 5,
+        "toIndex": 6,
+        "type": "True"
+      },
+      {
+        "fromIndex": 6,
+        "toIndex": 7,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 7,
+        "toIndex": 8,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 7,
+        "toIndex": 9,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 10,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 10,
+        "toIndex": 11,
+        "type": "False"
+      },
+      {
+        "fromIndex": 10,
+        "toIndex": 12,
+        "type": "True"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}

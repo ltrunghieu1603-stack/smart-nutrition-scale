@@ -1,0 +1,825 @@
+{
+  "title": "Cân Thông Minh v3",
+  "name": "Cân Thông Minh v3",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "Dashboard SmartScale IoT (Light Theme): Camera Auto-Scan -> Nhan mon + Chot bua gop chung, 4-Macro Alarm, dieu khien LCD 1602 & don vi g/kg",
+    "widgets": {
+      "33333333-4444-4555-8666-000000000002": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "type": "latest",
+        "sizeX": 9,
+        "sizeY": 7,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000002",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "cam_image_b64",
+                  "type": "timeseries",
+                  "label": "CameraB64",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "pending_food_str",
+                  "type": "timeseries",
+                  "label": "PendingFoodStr",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "cam_status_str",
+                  "type": "timeseries",
+                  "label": "TrangThai",
+                  "color": "#1976d2",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "widgetStyle": {
+            "borderRadius": "8px"
+          },
+          "settings": {
+            "cardHtml": "<div class='vc'><div class='vh'><span class='vt'>CAMERA LIVE &bull; TỰ ĐỘNG NHẬN DIỆN AI</span><span class='vr'><label class='tg' title='Chuyển giữa Live Camera và Ảnh AI nhận diện'><input type='checkbox' class='tgc' /><span class='tb tb-live'>&#9679; LIVE</span><span class='tb tb-ai'>ẢNH AI</span></label><span class='vp'>ESP32-S3 &bull; Auto-Scan</span></span></div><div class='cs'><img class='ai-img' src='data:image/jpeg;base64,${CameraB64}' alt='' /><img class='live-img' src='http://127.0.0.1:5000/api/camera/stream' alt='' /></div><div class='cf'><span class='dt'>${PendingFoodStr}</span><span class='cm'>${TrangThai}</span></div></div>",
+            "cardCss": ".vc{width:100%;height:100%;box-sizing:border-box;padding:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;display:flex;flex-direction:column;gap:8px;font-family:'Segoe UI',Roboto,sans-serif;color:#0f172a;}.vh{display:flex;justify-content:space-between;align-items:center;gap:6px;}.vt{font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.3px;}.vr{display:flex;align-items:center;gap:6px;}.tg{display:inline-flex;align-items:center;cursor:pointer;user-select:none;}.tgc{display:none;}.tb{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;}.tb-live{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;}.tb-ai{display:none;background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;}.tgc:checked ~ .tb-live{display:none;}.tgc:checked ~ .tb-ai{display:inline-block;}.vp{font-size:11px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:2px 9px;border-radius:999px;}.cs{position:relative;flex:1;min-height:0;background:#0f172a;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;}.cs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;}.cs img[src='data:image/jpeg;base64,']{display:none;}.cs .ai-img{z-index:1;}.cs .live-img{z-index:2;}.vc:has(.tgc:checked) .cs .live-img{display:none;}.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;}.dt{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%;}.dt:empty::after{content:'Đưa món ăn vào camera...';}.cm{font-size:11px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}"
+          },
+          "title": "CAMERA LIVE & TỰ ĐỘNG NHẬN DIỆN AI",
+          "dropShadow": true,
+          "enableFullscreen": true
+        },
+        "row": 0,
+        "col": 0,
+        "id": "4d2cd558-8170-40e3-6f62-334fc5cda82b"
+      },
+      "33333333-4444-4555-8666-000000000003": {
+        "typeFullFqn": "system.cards.markdown_card",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 7,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "calo_alert_state",
+                  "type": "timeseries",
+                  "label": "calo_alert_state",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "calo_alert_badge",
+                  "type": "timeseries",
+                  "label": "calo_alert_badge",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "calo_progress_str",
+                  "type": "timeseries",
+                  "label": "calo_progress_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "calo_pct",
+                  "type": "timeseries",
+                  "label": "calo_pct",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 0
+                },
+                {
+                  "name": "calo_bar_cls",
+                  "type": "timeseries",
+                  "label": "calo_bar_cls",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "calo_st",
+                  "type": "timeseries",
+                  "label": "calo_st",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "rem_or_over_label",
+                  "type": "timeseries",
+                  "label": "rem_or_over_label",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "rem_or_over_val",
+                  "type": "timeseries",
+                  "label": "rem_or_over_val",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "user_goal",
+                  "type": "timeseries",
+                  "label": "user_goal",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "macro_protein_str",
+                  "type": "timeseries",
+                  "label": "macro_protein_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "p_pct",
+                  "type": "timeseries",
+                  "label": "p_pct",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 0
+                },
+                {
+                  "name": "p_bar_cls",
+                  "type": "timeseries",
+                  "label": "p_bar_cls",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "p_state",
+                  "type": "timeseries",
+                  "label": "p_state",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "macro_carbs_str",
+                  "type": "timeseries",
+                  "label": "macro_carbs_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "c_pct",
+                  "type": "timeseries",
+                  "label": "c_pct",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 0
+                },
+                {
+                  "name": "c_bar_cls",
+                  "type": "timeseries",
+                  "label": "c_bar_cls",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "c_state",
+                  "type": "timeseries",
+                  "label": "c_state",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "macro_fat_str",
+                  "type": "timeseries",
+                  "label": "macro_fat_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "f_pct",
+                  "type": "timeseries",
+                  "label": "f_pct",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 0
+                },
+                {
+                  "name": "f_bar_cls",
+                  "type": "timeseries",
+                  "label": "f_bar_cls",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "f_state",
+                  "type": "timeseries",
+                  "label": "f_state",
+                  "color": "#1976d2",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "decimals": 0,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "widgetStyle": {
+            "borderRadius": "8px"
+          },
+          "settings": {
+            "useMarkdownTextFunction": false,
+            "markdownTextPattern": "<div class='mc state-${calo_alert_state}'><div class='ch'><span class='ct'>DINH DƯỠNG &amp; 4 CHỈ SỐ MACRO</span><span class='cb'>${calo_alert_badge}</span></div><div class='ktop'><div class='kn'>${calo_progress_str}</div><div class='ksub'><span>${rem_or_over_label}: <b>${rem_or_over_val}</b></span><span>${user_goal}</span></div></div><div class='ml'><div><div class='mtop'><span>1. Năng lượng (Calo)</span><b class='st-${calo_st}'>${calo_progress_str} (${calo_pct}%)</b></div><div class='trk'><div class='fl fk st-${calo_st} ${calo_bar_cls}'></div></div></div><div><div class='mtop'><span>2. Đạm (Protein)</span><b class='st-${p_state}'>${macro_protein_str} (${p_pct}%)</b></div><div class='trk'><div class='fl fp st-${p_state} ${p_bar_cls}'></div></div></div><div><div class='mtop'><span>3. Tinh bột (Carbs)</span><b class='st-${c_state}'>${macro_carbs_str} (${c_pct}%)</b></div><div class='trk'><div class='fl fc st-${c_state} ${c_bar_cls}'></div></div></div><div><div class='mtop'><span>4. Chất béo (Fat)</span><b class='st-${f_state}'>${macro_fat_str} (${f_pct}%)</b></div><div class='trk'><div class='fl ff st-${f_state} ${f_bar_cls}'></div></div></div></div><div class='mfoot'><span class='mf-lbl'>Đặt lại chỉ số Calo &amp; Macro hôm nay về 0</span><button id='btnResetDay' type='button' class='btn-reset'>RESET NGÀY</button></div></div>",
+            "markdownTextFunction": "return '';",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ":host,tb-markdown,.tb-markdown-view{display:block;width:100%;height:100%;}.mc{width:100%;height:100%;box-sizing:border-box;padding:12px 15px;background:linear-gradient(180deg,#ffffff,#f0fdf4);border:2px solid #86efac;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-family:'Segoe UI',Roboto,sans-serif;color:#0f172a;overflow:hidden;}.mc.state-warn{background:linear-gradient(180deg,#ffffff,#fffbeb);border-color:#fbbf24;}.mc.state-over{background:linear-gradient(180deg,#fff1f2,#ffe4e6);border-color:#ef4444;}.ch{display:flex;justify-content:space-between;align-items:center;gap:6px;}.ct{font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.3px;}.cb{font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#d1fae5;color:#047857;white-space:nowrap;}.mc.state-warn .cb{background:#fef3c7;color:#b45309;}.mc.state-over .cb{background:#dc2626;color:#ffffff;}.ktop{background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;}.mc.state-over .ktop{border-color:#fca5a5;}.kn{font-size:21px;font-weight:900;color:#065f46;line-height:1.1;}.mc.state-warn .kn{color:#b45309;}.mc.state-over .kn{color:#dc2626;}.ksub{display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-top:4px;}.ksub b{color:#0f172a;}.ml{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;min-height:0;}.mtop{display:flex;justify-content:space-between;font-size:12px;color:#334155;margin-bottom:3px;}.mtop b{color:#0f172a;}.mtop b.st-warn{color:#b45309;}.mtop b.st-over{color:#dc2626;}.trk{width:100%;height:11px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.fl{display:block;height:100%;border-radius:999px;width:0%;transition:width .35s ease;}.fk{background:#10b981;}.fp{background:#0284c7;}.fc{background:#f59e0b;}.ff{background:#ea580c;}.fl.st-warn{background:#f59e0b;}.fl.st-over{background:#dc2626;}.w0{width:0% !important;min-width:0;}.w1{width:1%;}.w2{width:2%;}.w3{width:3%;}.w4{width:4%;}.w5{width:5%;}.w6{width:6%;}.w7{width:7%;}.w8{width:8%;}.w9{width:9%;}.w10{width:10%;}.w11{width:11%;}.w12{width:12%;}.w13{width:13%;}.w14{width:14%;}.w15{width:15%;}.w16{width:16%;}.w17{width:17%;}.w18{width:18%;}.w19{width:19%;}.w20{width:20%;}.w21{width:21%;}.w22{width:22%;}.w23{width:23%;}.w24{width:24%;}.w25{width:25%;}.w26{width:26%;}.w27{width:27%;}.w28{width:28%;}.w29{width:29%;}.w30{width:30%;}.w31{width:31%;}.w32{width:32%;}.w33{width:33%;}.w34{width:34%;}.w35{width:35%;}.w36{width:36%;}.w37{width:37%;}.w38{width:38%;}.w39{width:39%;}.w40{width:40%;}.w41{width:41%;}.w42{width:42%;}.w43{width:43%;}.w44{width:44%;}.w45{width:45%;}.w46{width:46%;}.w47{width:47%;}.w48{width:48%;}.w49{width:49%;}.w50{width:50%;}.w51{width:51%;}.w52{width:52%;}.w53{width:53%;}.w54{width:54%;}.w55{width:55%;}.w56{width:56%;}.w57{width:57%;}.w58{width:58%;}.w59{width:59%;}.w60{width:60%;}.w61{width:61%;}.w62{width:62%;}.w63{width:63%;}.w64{width:64%;}.w65{width:65%;}.w66{width:66%;}.w67{width:67%;}.w68{width:68%;}.w69{width:69%;}.w70{width:70%;}.w71{width:71%;}.w72{width:72%;}.w73{width:73%;}.w74{width:74%;}.w75{width:75%;}.w76{width:76%;}.w77{width:77%;}.w78{width:78%;}.w79{width:79%;}.w80{width:80%;}.w81{width:81%;}.w82{width:82%;}.w83{width:83%;}.w84{width:84%;}.w85{width:85%;}.w86{width:86%;}.w87{width:87%;}.w88{width:88%;}.w89{width:89%;}.w90{width:90%;}.w91{width:91%;}.w92{width:92%;}.w93{width:93%;}.w94{width:94%;}.w95{width:95%;}.w96{width:96%;}.w97{width:97%;}.w98{width:98%;}.w99{width:99%;}.w100{width:100%;}.mfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px dashed #cbd5e1;}.mf-lbl{font-size:11px;color:#475569;font-weight:500;}.btn-reset{background:#dc2626;color:#ffffff;border:none;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;transition:opacity .15s;}.btn-reset:hover{opacity:.9;}"
+          },
+          "title": "DINH DƯỠNG & 4 CHỈ SỐ MACRO",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "actions": {
+            "elementClick": [
+              {
+                "id": "a1000003-0001-4000-8000-000000000001",
+                "name": "btnResetDay",
+                "icon": "restart_alt",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'resetDay', params: {}, timeout: 8000 }).subscribe(\n  function(res) {\n    if (res && res.ok === false) {\n      if (widgetContext.showErrorToast) { widgetContext.showErrorToast((res.detail && res.detail.error) || 'Lỗi đặt lại ngày'); }\n    } else {\n      if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã đặt lại Calo & Macro hôm nay về 0!'); }\n    }\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Lỗi đặt lại ngày: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              }
+            ]
+          }
+        },
+        "row": 0,
+        "col": 16,
+        "id": "aee47a52-1b8e-87bb-ae8d-66794225b733"
+      },
+      "33333333-4444-4555-8666-000000000004": {
+        "typeFullFqn": "system.cards.markdown_card",
+        "type": "latest",
+        "sizeX": 7,
+        "sizeY": 7,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+              "dataKeys": [
+                {
+                  "name": "cur_weight_str",
+                  "type": "timeseries",
+                  "label": "cur_weight_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "delta_weight_str",
+                  "type": "timeseries",
+                  "label": "delta_weight_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "pending_food_name",
+                  "type": "timeseries",
+                  "label": "pending_food_name",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "preview_protein",
+                  "type": "timeseries",
+                  "label": "preview_protein",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 1
+                },
+                {
+                  "name": "preview_carbs",
+                  "type": "timeseries",
+                  "label": "preview_carbs",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 1
+                },
+                {
+                  "name": "preview_fat",
+                  "type": "timeseries",
+                  "label": "preview_fat",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 1
+                },
+                {
+                  "name": "preview_calories",
+                  "type": "timeseries",
+                  "label": "preview_calories",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 0
+                },
+                {
+                  "name": "current_menu_html",
+                  "type": "timeseries",
+                  "label": "current_menu_html",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "tinyml_state",
+                  "type": "timeseries",
+                  "label": "tinyml_state",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "tinyml_badge_str",
+                  "type": "timeseries",
+                  "label": "tinyml_badge_str",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "battery_pct",
+                  "type": "timeseries",
+                  "label": "battery_pct",
+                  "color": "#1976d2",
+                  "settings": {},
+                  "decimals": 0
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "decimals": 0,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "widgetStyle": {
+            "borderRadius": "8px"
+          },
+          "settings": {
+            "useMarkdownTextFunction": false,
+            "markdownTextPattern": "<div class='sc-card'><div class='sc-top'><span class='sc-title'>THÔNG SỐ CÂN THỰC TẾ</span><div class='sc-badges'><span class='tiny-badge tm-${tinyml_state}'>${tinyml_badge_str}</span><span class='bat-badge'>&#128267; <span class='bat-v'>${battery_pct}</span>%</span></div></div><div class='sc-readout'><div class='sc-w-row'><span class='sc-weight'>${cur_weight_str}</span><span class='sc-delta'>&Delta; <span class='sc-delta-v'>${delta_weight_str}</span></span></div><div class='sc-food'>Đang quét: <span>${pending_food_name}</span></div></div><div class='sc-preview'>&#129385; <strong class='pp'>${preview_protein}</strong><strong class='pu'>g</strong> P | &#127834; <strong class='pc'>${preview_carbs}</strong><strong class='pu'>g</strong> C | &#129361; <strong class='pf'>${preview_fat}</strong><strong class='pu'>g</strong> F <span class='pk'>(<span class='pk-v'>${preview_calories}</span> kcal)</span></div><div class='sc-btns'><button id='btnAcceptFood' type='button' class='btn-accept'>&lt;NHẬN MÓN ĂN&gt;</button><button id='btnRemoveFood' type='button' class='btn-remove'>&lt;XÓA MÓN ĂN&gt;</button></div><div class='menu-box'>${current_menu_html}</div><button id='btnConfirmMeal' type='button' class='btn-confirm'>&lt;CHỐT BỮA&gt;</button></div>",
+            "markdownTextFunction": "return '';",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ":host,tb-markdown,.tb-markdown-view{display:block;width:100%;height:100%;}.sc-card{background:#ffffff;border:1px solid #e2e8f0;border-top:3px solid #2563eb;border-radius:8px;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:12px 14px;gap:6px;color:#0f172a;font-family:'Segoe UI',Roboto,sans-serif;overflow:hidden;}.sc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0;}.sc-title{font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap;flex-shrink:0;}.sc-badges{display:flex;align-items:center;gap:5px;min-width:0;justify-content:flex-end;}.tiny-badge{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;font-size:9.5px;padding:2px 6px;border-radius:999px;font-weight:700;max-width:115px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.tiny-badge:empty::after{content:'TinyML OK';}.tiny-badge.tm-anom{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;}.bat-badge{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-size:9.5px;padding:2px 6px;border-radius:999px;font-weight:700;flex-shrink:0;white-space:nowrap;}.bat-v:empty::after{content:'88';}.sc-readout{text-align:center;padding:2px 0;}.sc-w-row{display:flex;align-items:baseline;justify-content:center;gap:8px;}.sc-weight{font-size:34px;font-weight:900;color:#0f172a;line-height:1.05;}.sc-weight:empty::after{content:'0 g';}.sc-delta{font-size:12px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:999px;}.sc-delta-v:empty::after{content:'0 g';}.sc-food{font-size:12.5px;font-weight:700;color:#0369a1;margin-top:6px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.sc-food span{color:#0f172a;}.sc-food span:empty::after{content:'Đưa món ăn vào camera...';color:#64748b;}.sc-preview{background:#f8fafc;border-radius:6px;padding:5px 8px;border:1px dashed #cbd5e1;font-size:11px;text-align:center;color:#475569;}.sc-preview .pp{color:#0284c7;}.sc-preview .pc{color:#d97706;}.sc-preview .pf{color:#ea580c;}.sc-preview .pu{color:#64748b;}.sc-preview .pk{color:#334155;margin-left:4px;}.pp:empty::after,.pc:empty::after,.pf:empty::after,.pk-v:empty::after{content:'0';}.sc-btns{display:flex;gap:6px;width:100%;}.btn-accept{flex:1.15;background:#2563eb;color:#ffffff;border:none;padding:7px 8px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;white-space:nowrap;transition:opacity .15s;}.btn-accept:hover{opacity:.92;}.btn-remove{flex:1;background:#ef4444;color:#ffffff;border:none;padding:7px 8px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;white-space:nowrap;transition:opacity .15s;}.btn-remove:hover{opacity:.92;}.menu-box{background:#f8fafc;border-radius:6px;padding:6px 10px;border:1px solid #e2e8f0;font-size:11.5px;line-height:1.45;color:#1e293b;flex:1;min-height:48px;overflow-y:auto;}.menu-box:empty::after{content:'Chưa nhận món nào vào thực đơn';color:#64748b;font-style:italic;}.mi{color:#1e293b;padding:1px 0;}.mi-empty{color:#64748b;font-style:italic;}.btn-confirm{background:#16a34a;color:#ffffff;border:none;padding:8px 10px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;width:100%;transition:opacity .15s;}.btn-confirm:hover{opacity:.92;}"
+          },
+          "actions": {
+            "elementClick": [
+              {
+                "id": "a1000001-0001-4000-8000-000000000001",
+                "name": "btnAcceptFood",
+                "icon": "touch_app",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'acceptFood', params: {}, timeout: 15000 }).subscribe(\n  function(res) {\n    if (res && res.ok === false) { if (widgetContext.showErrorToast) { widgetContext.showErrorToast((res.detail && res.detail.error) || 'Chưa nhận được món'); }} else { if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã nhận món vào thực đơn!'); }}\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Chưa nhận được món: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              },
+              {
+                "id": "a1000001-0003-4000-8000-000000000003",
+                "name": "btnRemoveFood",
+                "icon": "delete_outline",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'removeFood', params: {}, timeout: 15000 }).subscribe(\n  function(res) {\n    if (res && res.ok === false) {\n      if (widgetContext.showErrorToast) { widgetContext.showErrorToast((res.detail && res.detail.error) || 'Không thể xóa món'); }\n    } else {\n      if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã xóa món khỏi thực đơn!'); }\n    }\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Không thể xóa món: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              },
+              {
+                "id": "a1000001-0002-4000-8000-000000000002",
+                "name": "btnConfirmMeal",
+                "icon": "touch_app",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'confirmMeal', params: {}, timeout: 20000 }).subscribe(\n  function(res) {\n    if (res && res.ok === false) { if (widgetContext.showErrorToast) { widgetContext.showErrorToast((res.detail && res.detail.error) || 'Không thể chốt bữa'); }} else { if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã chốt bữa & cập nhật Macro!'); }}\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Không thể chốt bữa: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              }
+            ]
+          },
+          "title": "THÔNG SỐ CÂN THỰC TẾ",
+          "dropShadow": true,
+          "enableFullscreen": true
+        },
+        "row": 0,
+        "col": 9,
+        "id": "0c46dd10-c5e0-2915-ba45-4b523379a7ff"
+      },
+      "33333333-4444-4555-8666-000000000007": {
+        "typeFullFqn": "system.input_widgets.update_multiple_attributes",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 4,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "user_weight_kg",
+                  "type": "attribute",
+                  "label": "Cân nặng hiện tại (kg)",
+                  "color": "#1976d2",
+                  "settings": {
+                    "dataKeyType": "shared",
+                    "dataKeyValueType": "double",
+                    "required": true,
+                    "isEditable": "editable"
+                  }
+                },
+                {
+                  "name": "user_goal",
+                  "type": "attribute",
+                  "label": "Mục tiêu",
+                  "color": "#2e7d32",
+                  "settings": {
+                    "dataKeyType": "shared",
+                    "dataKeyValueType": "select",
+                    "required": true,
+                    "isEditable": "editable",
+                    "selectOptions": [
+                      {
+                        "value": "Giảm cân",
+                        "label": "Giảm cân"
+                      },
+                      {
+                        "value": "Giữ cân",
+                        "label": "Giữ cân"
+                      },
+                      {
+                        "value": "Tăng cân",
+                        "label": "Tăng cân"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "12px",
+          "titleStyle": {
+            "fontSize": "12px",
+            "fontWeight": 800,
+            "color": "#0f172a",
+            "textTransform": "uppercase",
+            "letterSpacing": "0.3px"
+          },
+          "widgetStyle": {
+            "borderRadius": "8px",
+            "border": "1px solid #e2e8f0"
+          },
+          "settings": {
+            "showActionButtons": true,
+            "updateAllValues": true,
+            "saveButtonLabel": "Lưu & Tính lại Macro",
+            "resetButtonLabel": "Hoàn tác",
+            "showResultMessage": true,
+            "fieldsAlignment": "row",
+            "fieldsInRow": 2,
+            "groupTitle": "${entityName}",
+            "columnGap": 10,
+            "rowGap": 5
+          },
+          "title": "HỒ SƠ CÁ NHÂN (NHẬP CÂN NẶNG & MỤC TIÊU)",
+          "dropShadow": true,
+          "enableFullscreen": false
+        },
+        "row": 7,
+        "col": 0,
+        "id": "20609844-399b-1071-b409-c132cbde5561"
+      },
+      "33333333-4444-4555-8666-000000000008": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 4,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "calo_alert_state",
+                  "type": "timeseries",
+                  "label": "CaloState",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "calo_alert_badge",
+                  "type": "timeseries",
+                  "label": "CaloBadge",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "ai_advice",
+                  "type": "timeseries",
+                  "label": "AiAdvice",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "ai_provider",
+                  "type": "timeseries",
+                  "label": "AiProvider",
+                  "color": "#1976d2",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "widgetStyle": {
+            "borderRadius": "8px"
+          },
+          "settings": {
+            "cardHtml": "<div class='ac state-${CaloState}'><div class='ah'><div class='ab'><span class='ao'>AI</span><span class='at'>TRỢ LÝ ẢO AI TƯ VẤN (GEMINI)</span></div><span class='ag'>${CaloBadge}</span></div><div class='abody'><div class='amsg'><strong class='albl'>LỜI KHUYÊN: </strong>${AiAdvice}</div></div><div class='af'>${AiProvider}</div></div>",
+            "cardCss": ".ac{width:100%;height:100%;box-sizing:border-box;padding:12px 15px;background:linear-gradient(180deg,#ffffff,#f5f3ff);border:2px solid #ddd6fe;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-family:'Segoe UI',Roboto,sans-serif;color:#1e293b;}.ac.state-warn{background:linear-gradient(180deg,#ffffff,#fffbeb);border-color:#fbbf24;}.ac.state-over{background:linear-gradient(180deg,#fff1f2,#ffe4e6);border-color:#ef4444;}.ah{display:flex;justify-content:space-between;align-items:center;}.ab{display:flex;align-items:center;gap:8px;}.ao{width:28px;height:28px;border-radius:50%;background:#6366f1;color:#ffffff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.ac.state-warn .ao{background:#d97706;}.ac.state-over .ao{background:#dc2626;}.at{font-size:12px;font-weight:800;color:#1e1b4b;text-transform:uppercase;letter-spacing:0.3px;}.ac.state-over .at{color:#991b1b;}.ag{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#ede9fe;color:#5b21b6;}.ac.state-warn .ag{background:#fef3c7;color:#b45309;}.ac.state-over .ag{background:#dc2626;color:#ffffff;}.abody{flex:1;min-height:0;overflow-y:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;display:flex;align-items:center;}.ac.state-over .abody{border-color:#fca5a5;}.amsg{font-size:13px;line-height:1.45;color:#1e293b;font-weight:500;}.albl{color:#4f46e5;}.ac.state-over .albl{color:#b91c1c;}.ac.state-over .amsg{color:#7f1d1d;font-weight:600;}.af{font-size:11px;color:#64748b;text-align:right;}"
+          },
+          "title": "TRỢ LÝ ẢO AI TƯ VẤN (GEMINI)",
+          "dropShadow": true,
+          "enableFullscreen": false
+        },
+        "row": 7,
+        "col": 8,
+        "id": "6d7ed69e-ab5e-6349-a463-9fc7bc5945b1"
+      },
+      "33333333-4444-4555-8666-000000000009": {
+        "typeFullFqn": "system.cards.markdown_card",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 4,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+              "dataKeys": [
+                {
+                  "name": "weight_unit",
+                  "type": "timeseries",
+                  "label": "weight_unit",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "oled_on_state",
+                  "type": "timeseries",
+                  "label": "oled_on_state",
+                  "color": "#1976d2",
+                  "settings": {}
+                },
+                {
+                  "name": "oled_on_label",
+                  "type": "timeseries",
+                  "label": "oled_on_label",
+                  "color": "#1976d2",
+                  "settings": {}
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "widgetStyle": {
+            "borderRadius": "8px"
+          },
+          "settings": {
+            "useMarkdownTextFunction": false,
+            "markdownTextPattern": "<div class='ctrl-card'><div class='ctrl-hd'>ĐIỀU KHIỂN NHANH (ĐƠN VỊ &amp; LCD)</div><div class='ctrl-list'><div class='ctrl-row'><span class='ctrl-lbl'>Đơn vị khối lượng</span><div class='unit-group u-${weight_unit}'><button id='btnUnitG' type='button' class='ub ub-g'>g</button><button id='btnUnitKg' type='button' class='ub ub-kg'>kg</button></div></div><div class='ctrl-row'><span class='ctrl-lbl'>Màn hình LCD 1602 <span class='oled-st o-${oled_on_state}'>${oled_on_label}</span></span><button id='btnToggleOled' type='button' class='ob o-${oled_on_state}'>BẬT / TẮT LCD</button></div></div></div>",
+            "markdownTextFunction": "return '';",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ":host,tb-markdown,.tb-markdown-view{display:block;width:100%;height:100%;}.ctrl-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;gap:8px;color:#0f172a;font-family:'Segoe UI',Roboto,sans-serif;}.ctrl-hd{font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.3px;}.ctrl-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;}.ctrl-row{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 11px;gap:8px;}.ctrl-lbl{font-size:12px;font-weight:600;color:#1e293b;display:flex;align-items:center;gap:6px;white-space:nowrap;}.oled-st{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#dcfce7;color:#15803d;border:1px solid #86efac;}.oled-st.o-off{background:#e2e8f0;color:#475569;border-color:#cbd5e1;}.oled-st:empty{display:none;}.unit-group{display:inline-flex;background:#e2e8f0;border:1px solid #cbd5e1;border-radius:6px;padding:2px;gap:4px;flex-shrink:0;}.ub{background:#ffffff;color:#475569;border:1px solid #cbd5e1;padding:4px 13px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer;}.u- .ub-g,.u-g .ub-g,.u-kg .ub-kg{background:#2563eb;color:#ffffff;border-color:#1d4ed8;}.ob{background:#16a34a;color:#ffffff;border:1px solid #15803d;border-radius:6px;padding:6px 14px;font-size:11.5px;font-weight:700;cursor:pointer;min-width:118px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}.ob:hover{opacity:.92;}.ob.o-on{background:#16a34a;color:#ffffff;border-color:#15803d;}.ob.o-off{background:#64748b;color:#ffffff;border-color:#475569;}"
+          },
+          "actions": {
+            "elementClick": [
+              {
+                "id": "a1000002-0001-4000-8000-000000000001",
+                "name": "btnUnitG",
+                "icon": "touch_app",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'setWeightUnit', params: { unit: 'g' }, timeout: 8000 }).subscribe(\n  function(res) {\n    if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã chuyển đơn vị sang g'); }\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Lỗi đổi đơn vị g: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              },
+              {
+                "id": "a1000002-0002-4000-8000-000000000002",
+                "name": "btnUnitKg",
+                "icon": "touch_app",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'setWeightUnit', params: { unit: 'kg' }, timeout: 8000 }).subscribe(\n  function(res) {\n    if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã chuyển đơn vị sang kg'); }\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Lỗi đổi đơn vị kg: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              },
+              {
+                "id": "a1000002-0003-4000-8000-000000000003",
+                "name": "btnToggleOled",
+                "icon": "touch_app",
+                "type": "custom",
+                "customFunction": "if ($event && $event.stopPropagation) { $event.stopPropagation(); }\nvar rawEntity = (entityId && (entityId.id || entityId))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entity && widgetContext.datasources[0].entity.id && (widgetContext.datasources[0].entity.id.id || widgetContext.datasources[0].entity.id))\n  || (widgetContext.datasources && widgetContext.datasources[0] && widgetContext.datasources[0].entityId)\n  || (widgetContext.defaultSubscription && widgetContext.defaultSubscription.datasources && widgetContext.defaultSubscription.datasources[0] && widgetContext.defaultSubscription.datasources[0].entityId);\nvar devId = (typeof rawEntity === 'object' && rawEntity && rawEntity.id) ? rawEntity.id : rawEntity;\nif (!devId) {\n  if (widgetContext.showErrorToast) { widgetContext.showErrorToast('Không tìm thấy Device ID!'); }\n  return;\n}\nwidgetContext.http.post('/api/plugins/rpc/twoway/' + devId, { method: 'setOledPower', params: { toggle: true }, timeout: 8000 }).subscribe(\n  function(res) {\n    if (widgetContext.showSuccessToast) { widgetContext.showSuccessToast('Đã đổi trạng thái màn hình LCD 1602'); }\n  },\n  function(err) {\n    var msg = '';\n    if (err && err.status === 409) {\n      msg = 'YoloUNO_Scale chưa kết nối CoreIOT (409)! Hãy chạy/restart gateway_main.py trên laptop.';\n    } else if (err && err.status === 504) {\n      msg = 'Gateway không phản hồi kịp (504 Timeout).';\n    } else {\n      msg = 'Lỗi điều khiển LCD: ' + ((err && (err.error && err.error.message || err.message)) || 'Gateway offline');\n    }\n    if (widgetContext.showErrorToast) { widgetContext.showErrorToast(msg); }\n  }\n);",
+                "useShowWidgetActionFunction": false,
+                "showWidgetActionFunction": "return true;"
+              }
+            ]
+          },
+          "title": "ĐIỀU KHIỂN NHANH (ĐƠN VỊ & LCD)",
+          "dropShadow": true,
+          "enableFullscreen": false
+        },
+        "row": 7,
+        "col": 16,
+        "id": "6b1929fb-3bab-eb0f-6693-e3610a31aed5"
+      },
+      "33333333-4444-4555-8666-000000000012": {
+        "typeFullFqn": "system.cards.markdown_card",
+        "type": "latest",
+        "sizeX": 16,
+        "sizeY": 4,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "meal_logs_html",
+                  "type": "timeseries",
+                  "label": "meal_logs_html",
+                  "color": "#1976d2",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "widgetStyle": {
+            "borderRadius": "8px"
+          },
+          "settings": {
+            "useMarkdownTextFunction": false,
+            "markdownTextPattern": "<div class='lc'><div class='lh'><span class='lt'>NHẬT KÝ BỮA ĂN HÔM NAY</span><span class='lp'>Meal Logs</span></div><div class='lrs'>${meal_logs_html}</div></div>",
+            "markdownTextFunction": "return '';",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ":host,tb-markdown,.tb-markdown-view{display:block;width:100%;height:100%;}.lc{width:100%;height:100%;box-sizing:border-box;padding:12px 15px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;display:flex;flex-direction:column;gap:8px;font-family:'Segoe UI',Roboto,sans-serif;color:#1e293b;overflow:hidden;}.lh{display:flex;justify-content:space-between;align-items:center;}.lt{font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.3px;}.lp{font-size:11px;color:#475569;background:#f1f5f9;padding:2px 8px;border-radius:999px;}.lrs{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding-right:2px;}.lrs:empty::after{content:'Chưa có bữa ăn nào được chốt hôm nay';color:#64748b;font-style:italic;font-size:12.5px;padding:8px 10px;}.lr{display:flex;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #2563eb;border-radius:6px;padding:7px 11px;font-size:13px;color:#0f172a;font-weight:600;line-height:1.35;}.lr-empty{color:#64748b;font-style:italic;border-left-color:#cbd5e1;font-weight:500;}"
+          },
+          "title": "NHẬT KÝ BỮA ĂN (Meal Logs)",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "decimals": 0
+        },
+        "row": 11,
+        "col": 0,
+        "id": "8ed0e18d-548b-0156-25ee-fa9cd9881856"
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Cân Thông Minh v3 - Auto-Scan & 4-Macro Alarm",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "33333333-4444-4555-8666-000000000002": {
+                "sizeX": 9,
+                "sizeY": 7,
+                "row": 0,
+                "col": 0
+              },
+              "33333333-4444-4555-8666-000000000003": {
+                "sizeX": 8,
+                "sizeY": 7,
+                "row": 0,
+                "col": 9
+              },
+              "33333333-4444-4555-8666-000000000004": {
+                "sizeX": 7,
+                "sizeY": 7,
+                "row": 0,
+                "col": 17
+              },
+              "33333333-4444-4555-8666-000000000007": {
+                "sizeX": 9,
+                "sizeY": 5,
+                "row": 7,
+                "col": 0
+              },
+              "33333333-4444-4555-8666-000000000008": {
+                "sizeX": 8,
+                "sizeY": 5,
+                "row": 7,
+                "col": 9
+              },
+              "33333333-4444-4555-8666-000000000009": {
+                "sizeX": 7,
+                "sizeY": 5,
+                "row": 7,
+                "col": 17
+              },
+              "33333333-4444-4555-8666-000000000012": {
+                "sizeX": 24,
+                "sizeY": 5,
+                "row": 12,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#eef2f6",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%",
+              "layoutType": "default"
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "aaaaaaaa-bbbb-4ccc-8ddd-000000000001": {
+        "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "alias": "ScaleNode",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "YoloUNO_Scale"
+        }
+      },
+      "aaaaaaaa-bbbb-4ccc-8ddd-000000000002": {
+        "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000002",
+        "alias": "CamNode",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "ESP32S3_Cam"
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "timewindowMs": 86400000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 20
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": true,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true
+    }
+  },
+  "resources": []
+}
