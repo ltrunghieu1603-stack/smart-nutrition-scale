@@ -17,9 +17,9 @@ Hệ thống hỗ trợ linh hoạt **2 chế độ hoạt động** (tự độ
    * Mở Web Dashboard local (`http://127.0.0.1:5000`), đồng bộ 2 chiều lên **CoreIOT Gateway MQTT API** (`v1/gateway/*`) cho 2 thiết bị con `YoloUNO_Scale` và `ESP32S3_Cam`, và truyền ngược kết quả/lệnh RPC (`/update_macro`, `/tare`, `/oled`, `/unit`) xuống YoloUNO.
 
 ### Chế độ Offline (Mất Wi-Fi / Không có Laptop)
-1. **ESP32-S3 CAM** tự kích hoạt mô hình **TinyML MLP (`11→20→12→4`)** chạy hoàn toàn trên chip (trích 11 đặc trưng sắc độ chuẩn hóa & tỷ lệ hình dạng PCA) để phân loại các món cơ bản (`trung`, `chuoi`, `tao`).
+1. **ESP32-S3 CAM** tự kích hoạt mô hình **TinyML MLP** chạy hoàn toàn trên chip (trích 11 đặc trưng sắc độ chuẩn hóa & tỷ lệ hình dạng PCA) để phân loại các món cơ bản (`trung`, `chuoi`, `tao`).
 2. Tên món được đóng gói thành struct 31 byte (`espnow_food_msg_t`, magic `0xAA55`) và truyền trực tiếp sang **YoloUNO** qua giao thức **ESP-NOW** trên kênh `CH=1`.
-3. **YoloUNO** ghép nhãn món nhận được với khối lượng HX711 và bảng dinh dưỡng nội bộ (`nutrition.c`) để tính Calo/Macro và hiển thị trực tiếp lên LCD 1602. Khi có Wi-Fi trở lại, cả 2 node tự động reconnect và khôi phục luồng Online.
+3. **YoloUNO** ghép nhãn món nhận được với khối lượng HX711 và bảng dinh dưỡng nội bộ (`nutrition.c`) để tính Calo/Macro và hiển thị trực tiếp lên LCD. Khi có Wi-Fi trở lại, cả 2 node tự động reconnect và khôi phục luồng Online.
 
 ---
 
@@ -46,7 +46,7 @@ smart-nutrition-scale/
 
 ## 3. Kết nối phần cứng (YoloUNO)
 
-* **Loadcell + HX711** (cổng Grove D3–D4): `GPIO_NUM_6`, `GPIO_NUM_7` (tự động nhận diện cặp chân `DT`/`SCK`).
+* **Loadcell + HX711** (cổng Grove D3–D4): `GPIO_NUM_6`, `GPIO_NUM_7`.
 * **LCD 1602 I2C** (cổng Grove I2C1): `SDA = GPIO_NUM_11`, `SCL = GPIO_NUM_12`.
 * **Nút nhấn vật lý**: Nút **Tare** (và nút `BOOT` `GPIO_NUM_0`) để trừ bì, nút **LCD** để bật/tắt màn hình tại chỗ.
 
