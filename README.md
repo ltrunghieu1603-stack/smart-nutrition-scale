@@ -1,6 +1,6 @@
 # Smart Nutrition Scale — Cân Dinh Dưỡng Thông Minh IoT
 
-Hệ thống **Cân Dinh Dưỡng Thông Minh** (Bài tập lớn môn Internet of Things — HK261, Trường ĐH Bách Khoa TP.HCM) kết hợp **2 node phần cứng ESP32-S3**, **Laptop IoT Gateway** và nền tảng đám mây **CoreIOT** để cân thực phẩm, nhận diện món ăn bằng AI, tính toán Calo / 4 chỉ số Macro (Calo, Đạm, Tinh bột, Béo) và tư vấn dinh dưỡng theo mục tiêu cá nhân.
+Hệ thống **Cân Dinh Dưỡng Thông Minh** kết hợp **2 node phần cứng ESP32-S3**, **Laptop IoT Gateway** và nền tảng đám mây **CoreIOT** để cân thực phẩm, nhận diện món ăn bằng AI, tính toán Calo / 4 chỉ số Macro (Calo, Đạm, Tinh bột, Béo) và tư vấn dinh dưỡng theo mục tiêu cá nhân.
 
 ---
 
