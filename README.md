@@ -23,25 +23,7 @@ Hệ thống hỗ trợ linh hoạt **2 chế độ hoạt động** (tự độ
 
 ---
 
-## 2. Ánh xạ yếu tố công nghệ & Tính năng nâng cao
-
-| Mã | Yếu tố / Tính năng | Hiện thực trong dự án |
-| :--- | :--- | :--- |
-| **T04** | TinyML chạy trên thiết bị | Mạng MLP `11→20→12→4` phân loại món ăn offline trên ESP32-S3 CAM (`firmware/esp32/src/cam_tinyml.c`). |
-| **T06** | Giao tiếp không dây ESP-NOW | Truyền gói tin nhận diện món ăn (`0xAA55`) từ ESP32-S3 CAM sang YoloUNO (`cam_espnow.c` ↔ `scale_espnow.c`). |
-| **T07** | Webserver trên thiết bị | HTTP Server local tự hiện thực trên cả YoloUNO (`/sensors`, `/tare`, `/lcd`) và ESP32-S3 CAM (`/`, `/capture`, `:81/stream`). |
-| **T08** | IoT Gateway trên PC | Laptop Gateway (`gateway/gateway_main.py`, `mqtt_bridge.py`) tổng hợp dữ liệu và phân phối lệnh điều khiển xuống mạng local. |
-| **T09** | AI chạy trên IoT Gateway local | YOLOv11n (`ai_engine.py`) khoanh vùng món ăn, vẽ bounding box và đẩy kết quả lên CoreIOT. |
-| **T10** | Giao diện giám sát – điều khiển local | Flask Web Dashboard (`http://127.0.0.1:5000`, `gateway/templates/dashboard.html`). |
-| **T11** | Dashboard CoreIOT | Giám sát Calo, 4-Macro, Camera Live, Meal Logs, Shared Attributes hồ sơ và 5 lệnh Two-way RPC. |
-| **T15** | CoreIOT Gateway đồng bộ Gateway local | Dùng CoreIOT Gateway MQTT API (`v1/gateway/connect`, `telemetry`, `attributes`, `rpc`) quản lý `YoloUNO_Scale` và `ESP32S3_Cam`. |
-| **N01** | Trợ lý ảo – LLM | Tích hợp Google Gemini tư vấn dinh dưỡng cá nhân hóa và cảnh báo cân bằng bữa ăn. |
-| **N04** | AI chạy bằng GPU | Hỗ trợ tăng tốc `cuda:0` / `mps` cho YOLOv11n trong `gateway/modules/ai_engine.py`. |
-| **N06** | Dashboard riêng detect & record sự kiện | Tự động phát hiện món ăn, cảnh báo vượt ngưỡng 4-Macro và lưu lịch sử bữa ăn (`meal_history.json`). |
-
----
-
-## 3. Cấu trúc thư mục
+## 2. Cấu trúc thư mục
 
 ```text
 smart-nutrition-scale/
@@ -52,18 +34,17 @@ smart-nutrition-scale/
 │   └── yolouno/               # Node 1: YoloUNO ESP32-S3 Scale (ESP-IDF)
 │       ├── include/           # config.h, global.h, scale_hx711.h, scale_espnow.h, lcd_i2c.h, nutrition.h...
 │       └── src/               # main.c, scale_hx711.c, scale_espnow.c, lcd_i2c.c, gateway_client.c, web_server.c...
-├── gateway/                   # Laptop IoT Gateway (Python + Flask + YOLOv11 + Gemini + MQTT)
-│   ├── gateway_main.py        # Điểm khởi chạy chính
-│   ├── modules/               # ai_engine.py, camera.py, meal_service.py, mqtt_bridge.py, nutrition.py, web_app.py...
-│   ├── templates/             # dashboard.html
-│   ├── .env.example           # Mẫu cấu hình biến môi trường
-│   └── requirements.txt       # Thư viện Python
-└── subtitles/                 # Phụ đề .srt cho video demo
+└── gateway/                   # Laptop IoT Gateway (Python + Flask + YOLOv11 + Gemini + MQTT)
+    ├── gateway_main.py        # Điểm khởi chạy chính
+    ├── modules/               # ai_engine.py, camera.py, meal_service.py, mqtt_bridge.py, nutrition.py, web_app.py...
+    ├── templates/             # dashboard.html
+    ├── .env.example           # Mẫu cấu hình biến môi trường
+    └── requirements.txt       # Thư viện Python
 ```
 
 ---
 
-## 4. Kết nối phần cứng (YoloUNO)
+## 3. Kết nối phần cứng (YoloUNO)
 
 * **Loadcell + HX711** (cổng Grove D3–D4): `GPIO_NUM_6`, `GPIO_NUM_7` (tự động nhận diện cặp chân `DT`/`SCK`).
 * **LCD 1602 I2C** (cổng Grove I2C1): `SDA = GPIO_NUM_11`, `SCL = GPIO_NUM_12`.
@@ -71,7 +52,7 @@ smart-nutrition-scale/
 
 ---
 
-## 5. Hướng dẫn cài đặt và chạy
+## 4. Hướng dẫn cài đặt và chạy
 
 ### Bước 1: Nạp Firmware cho 2 node ESP32-S3 (PlatformIO)
 1. Chỉnh tên Wi-Fi (`DEFAULT_WIFI_SSID`, `DEFAULT_WIFI_PASSWORD`) giống nhau trong:
